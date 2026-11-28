@@ -3,8 +3,9 @@
 
 /* ---------- ธีม (เก็บใน localStorage เพราะเป็นค่าตั้งค่าเล็ก ๆ ไม่ใช่ข้อมูลการเรียน) ---------- */
 const THEME_KEY='kp-tutor-theme';
-function getTheme(){ try{ return localStorage.getItem(THEME_KEY)||'auto'; }catch(e){ return 'auto'; } }
-function setTheme(t){ try{ if(t==='auto') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY,t); }catch(e){} applyTheme(); }
+/* ค่าเริ่มต้น = สว่าง (อ่านง่ายบนมือถือ แม้เครื่องตั้งโหมดมืด) */
+function getTheme(){ try{ return localStorage.getItem(THEME_KEY)||'light'; }catch(e){ return 'light'; } }
+function setTheme(t){ try{ localStorage.setItem(THEME_KEY,t); }catch(e){} applyTheme(); }
 function applyTheme(){ const t=getTheme(); const r=document.documentElement; if(t==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme',t);
   const dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
   const m=document.querySelector('meta[name="theme-color"]:not([media])'); if(m) m.setAttribute('content',dark?'#16211F':'#0E6E62'); }
@@ -53,7 +54,7 @@ function vSettings(){
   const installed=typeof IS_STANDALONE==='function'&&IS_STANDALONE();
   const seg=(v,l)=>'<button data-theme="'+v+'" aria-pressed="'+(th===v)+'">'+l+'</button>';
   return '<div class="card"><h2>ตั้งค่า</h2>'+
-   '<div class="row"><b style="flex:1">ธีม</b><div class="seg" role="group" aria-label="ธีม">'+seg('auto','ตามเครื่อง')+seg('light','สว่าง')+seg('dark','มืด')+'</div></div>'+
+   '<div class="row"><b style="flex:1">ธีม</b><div class="seg" role="group" aria-label="ธีม">'+seg('light','สว่าง')+seg('dark','มืด')+seg('auto','ตามเครื่อง')+'</div></div>'+
    '<div class="row"><b style="flex:1">โหมดทำข้อสอบเริ่มต้น</b>'+modeSeg()+'</div>'+
    '<div class="row"><div style="flex:1"><b>โปรไฟล์และเวลาเรียน</b><div class="small muted">'+(S.profile?'เรียนวันละ '+S.profile.hours+' ชม.':'ยังไม่ได้ประเมิน')+'</div></div><button class="btn" data-act="reprofile">ประเมินใหม่</button></div>'+
    '<p class="small muted" style="margin:0">ประเมินใหม่จะเปลี่ยนเฉพาะโปรไฟล์ คะแนนและสมุดข้อผิดยังอยู่ครบ</p></div>'+
