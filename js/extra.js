@@ -11,26 +11,26 @@ function applyTheme(){ const t=getTheme(); const r=document.documentElement; if(
   const m=document.querySelector('meta[name="theme-color"]:not([media])'); if(m) m.setAttribute('content',dark?'#16211F':'#0E6E62'); }
 
 /* ---------- ค้นหา ---------- */
-let srch={q:'',subj:'all',type:'all'};
+let srch={q:'',subj:'all',type:'all',lv:'all'};
 const normQ=s=>String(s||'').toLowerCase().normalize('NFC');
 let LESSON_TEXT=null;
 function lessonText(l){ if(!LESSON_TEXT){ LESSON_TEXT={}; LESSONS.forEach(x=>LESSON_TEXT[x.id]=normQ(JSON.stringify(x))); } return LESSON_TEXT[l.id]; }
 function hl(text,q){ const t=String(text||''); if(!q) return esc(t); const i=normQ(t).indexOf(q); if(i<0) return esc(t); return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length)); }
 function snippet(text,q,n){ const t=String(text||'').replace(/\s+/g,' '); const i=normQ(t).indexOf(q); if(i<0) return t.slice(0,n); const a=Math.max(0,i-30); return (a?'…':'')+t.slice(a,a+n); }
 function searchResults(){
-  const q=normQ(srch.q.trim()); if(q.length<2) return '<p class="small muted" style="margin:0">พิมพ์อย่างน้อย 2 ตัวอักษร เช่น <i>passive</i>, <i>วินัย</i>, <i>ร้อยละ</i></p>';
+  const q=normQ(srch.q.trim()); const lvOnly=q.length<2&&srch.lv!=='all'; if(q.length<2&&!lvOnly) return '<p class="small muted" style="margin:0">พิมพ์อย่างน้อย 2 ตัวอักษร เช่น <i>passive</i>, <i>วินัย</i>, <i>ร้อยละ</i></p>';
   const okS=s=>srch.subj==='all'||s===srch.subj; const out=[]; let total=0;
-  if(srch.type==='all'||srch.type==='lesson'){
+  if(!lvOnly&&srch.lv==='all'&&(srch.type==='all'||srch.type==='lesson')){
     const ls=LESSONS.filter(l=>okS(l.subj)&&lessonText(l).includes(q)); total+=ls.length;
     if(ls.length) out.push('<h3>บทเรียน ('+ls.length+')</h3><div class="list">'+ls.slice(0,30).map(l=>'<button class="li" data-act="lesson" data-id="'+l.id+'"><span class="pill '+l.subj+'">'+SUBJ[l.subj]+'</span><div class="t"><b>'+hl(l.title,q)+'</b><span>'+hl(l.th,q)+'</span></div><span class="muted">›</span></button>').join('')+'</div>');
   }
-  if(srch.type==='all'||srch.type==='q'){
+  if(lvOnly||srch.type==='all'||srch.type==='q'){
     const mis=new Set(S.mistakes.filter(m=>!m.fixed).map(m=>m.id));
-    const qs=BANK.filter(x=>okS(x.s)&&(normQ(x.q).includes(q)||normQ(x.t).includes(q)||x.ch.some(c=>normQ(c).includes(q)))); total+=qs.length;
+    const qs=BANK.filter(x=>okS(x.s)&&(srch.lv==='all'||x.lv===srch.lv)&&(lvOnly||normQ(x.q).includes(q)||normQ(x.t).includes(q)||x.ch.some(c=>normQ(c).includes(q)))); total+=qs.length;
     if(qs.length) out.push('<h3>ข้อสอบในคลัง ('+qs.length+')</h3><div class="list">'+qs.slice(0,40).map(x=>{ const sn=S.seen[x.id];
-      return '<button class="li" data-act="sq" data-id="'+x.id+'"><span class="pill '+x.s+'">'+SUBJ[x.s]+'</span><div class="t"><b>'+hl(snippet(x.q,q,90),q)+'</b><span>'+esc(x.t)+(sn?' · ทำแล้ว '+sn[0]+' ครั้ง ถูก '+sn[1]:' · ยังไม่เคยทำ')+(mis.has(x.id)?' · อยู่ในสมุดข้อผิด':'')+'</span></div><span class="muted">›</span></button>'; }).join('')+'</div>'+(qs.length>40?'<p class="small muted" style="margin:0">แสดง 40 ข้อแรก พิมพ์คำให้เจาะจงขึ้นเพื่อกรอง</p>':''));
+      return '<button class="li" data-act="sq" data-id="'+x.id+'"><span class="pill '+x.s+'">'+SUBJ[x.s]+'</span><div class="t"><b>'+hl(snippet(x.q,q,90),q)+'</b><span>'+esc(x.t)+' · '+(LV_TH[x.lv]||x.lv)+(sn?' · ทำแล้ว '+sn[0]+' ครั้ง ถูก '+sn[1]:' · ยังไม่เคยทำ')+(mis.has(x.id)?' · อยู่ในสมุดข้อผิด':'')+'</span></div><span class="muted">›</span></button>'; }).join('')+'</div>'+(qs.length>40?'<p class="small muted" style="margin:0">แสดง 40 ข้อแรก พิมพ์คำให้เจาะจงขึ้นเพื่อกรอง</p>':''));
   }
-  if(srch.type==='all'||srch.type==='card'){
+  if(!lvOnly&&srch.lv==='all'&&(srch.type==='all'||srch.type==='card')){
     const cs=[]; [['eng',CARDS_ENG],['law',CARDS_LAW]].forEach(([k,deck])=>{ if(!okS(k)) return; deck.forEach((c,i)=>{ if(c.slice(0,3).some(v=>normQ(v).includes(q))) cs.push([k,i,c]); }); }); total+=cs.length;
     if(cs.length) out.push('<h3>Flashcards ('+cs.length+')</h3><div class="list">'+cs.slice(0,30).map(([k,i,c])=>'<button class="li" data-act="scard" data-id="'+k+i+'"><span class="pill '+k+'">'+(k==='eng'?'คำศัพท์':'กฎหมาย')+'</span><div class="t"><b>'+hl(c[0],q)+'</b><span id="sc-'+k+i+'" hidden>'+hl(c[2],q)+(k==='eng'&&c[3]?' · <i>'+esc(c[3])+'</i>':'')+(k==='law'&&c[3]==='check'?' · ควรเปิดตัวบทยืนยัน':'')+'</span></div><span class="small muted">แตะดู</span></button>').join('')+'</div>');
   }
@@ -42,7 +42,9 @@ function vSearch(){
   const chip=(f,v,l)=>'<button class="chip" data-sf="'+f+'" data-v="'+v+'" aria-pressed="'+(srch[f]===v)+'">'+l+'</button>';
   return '<div class="card"><h2>ค้นหา</h2><label class="small" for="srchBox">ค้นบทเรียน ข้อสอบ และ Flashcards</label><input type="search" id="srchBox" enterkeyhint="search" autocomplete="off" placeholder="เช่น present perfect, ระเบียบบริหาร, อนุกรม" value="'+esc(srch.q)+'">'+
    '<div class="chips" role="group" aria-label="วิชา">'+chip('subj','all','ทุกวิชา')+chip('subj','eng',SUBJ.eng)+chip('subj','law',SUBJ.law)+chip('subj','ana',SUBJ.ana)+'</div>'+
-   '<div class="chips" role="group" aria-label="ประเภท">'+chip('type','all','ทุกประเภท')+chip('type','lesson','บทเรียน')+chip('type','q','ข้อสอบ')+chip('type','card','Flashcards')+'</div></div>'+
+   '<div class="chips" role="group" aria-label="ประเภท">'+chip('type','all','ทุกประเภท')+chip('type','lesson','บทเรียน')+chip('type','q','ข้อสอบ')+chip('type','card','Flashcards')+'</div>'+
+   '<div class="chips" role="group" aria-label="ระดับความยาก">'+chip('lv','all','ทุกระดับ')+chip('lv','A','ง่าย')+chip('lv','B','กลาง')+chip('lv','C','ยาก')+'</div>'+
+   '<p class="small muted" style="margin:0">เลือกระดับแล้วไม่ต้องพิมพ์ก็ได้ จะแสดงรายการข้อสอบระดับนั้น</p></div>'+
    '<div class="card" id="srchOut" aria-live="polite">'+searchResults()+'</div>'+
    '<p class="small muted" style="margin:0">โจทย์คิดวิเคราะห์ส่วนใหญ่สร้างใหม่ทุกครั้งจากสูตร จึงค้นได้เฉพาะข้อในคลังคงที่ ฝึกรายหัวข้อได้ที่แท็บ "ทำข้อสอบ"</p>';
 }

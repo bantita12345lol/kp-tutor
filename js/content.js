@@ -1942,6 +1942,489 @@ f:'กลาง-รวม / ภูมิภาค-แบ่ง / ท้องถ
 g:'สับสน "แบ่ง" กับ "กระจาย"',
 h:'แบ่งอำนาจ = ยังเป็นคนของส่วนกลาง / กระจายอำนาจ = ให้ท้องถิ่นปกครองตนเอง'}}
 );
+/* ===== คลังข้อสอบเพิ่ม v1.5.0 (เขียนใหม่ทั้งหมด ไม่ซ้ำข้อเดิม) =====
+   lv: A = ง่าย · B = กลาง · C = ยาก
+   ข้อกฎหมาย: ref[2] = 'ok' เมื่อมั่นใจเลขมาตรา · 'check' เมื่อควรเปิดตัวบทยืนยัน */
+BANK.push(
+/* ---------- ภาษาอังกฤษ ---------- */
+{id:'e81',s:'eng',t:'Verb to be',l:'eng-be',lv:'A',q:'There ___ two pens on the desk.',ch:['are','is','am','be'],a:0,x:{
+a:'เติม Verb to be หลัง There ให้ตรงกับจำนวนของสิ่งที่ตามมา',
+b:'There ___ two pens on the desk. = มีปากกา 2 ด้าม อยู่บนโต๊ะ\nสิ่งที่ตามมา: two pens (พหูพจน์)',
+c:['ขั้นที่ 1 There is / There are แปลว่า "มี" (บอกว่ามีสิ่งของอยู่ที่ไหน)','ขั้นที่ 2 ดูคำนามหลังช่องว่าง: two pens = 2 ด้าม เป็นพหูพจน์ (เติม s)','ขั้นที่ 3 พหูพจน์ → There are','ขั้นที่ 4 แทนค่า: There are two pens on the desk. ✓'],
+d:'ตอบ are',e:['are ✓ ใช้กับคำนามพหูพจน์ two pens','is ✗ ใช้กับคำนามเอกพจน์ เช่น There is a pen','am ✗ ใช้กับ I เท่านั้น','be ✗ รูปเดิม ใช้หลัง will / can / to ไม่ใช้ตรงนี้'],
+f:'There is + เอกพจน์ / There are + พหูพจน์ (ดูคำนามที่ตามมา)',g:'ใช้ is เพราะเห็นคำว่า desk ซึ่งเป็นเอกพจน์ แต่ desk เป็นแค่สถานที่ ไม่ใช่สิ่งที่ "มี"',h:'There + be ตามคำนามที่อยู่ "หลัง" be'}},
+
+{id:'e82',s:'eng',t:'Present Simple',l:'eng-presimple',lv:'A',q:'My father ___ coffee every morning.',ch:['drinks','drink','drinking','is drink'],a:0,x:{
+a:'ประโยคบอกกิจวัตร (every morning) ต้องเลือกรูปกริยาให้ตรงกับประธาน',
+b:'My father ___ coffee every morning. = พ่อของฉัน ___ กาแฟทุกเช้า\nประธาน: My father = he (บุรุษที่ 3 เอกพจน์)\nคำบอกเวลา: every morning = ทุกเช้า → กิจวัตร',
+c:['ขั้นที่ 1 every morning บอกว่าเป็นสิ่งที่ทำเป็นประจำ → Present Simple','ขั้นที่ 2 ประธาน My father แทนด้วย he → บุรุษที่ 3 เอกพจน์','ขั้นที่ 3 บุรุษที่ 3 เอกพจน์ + Present Simple → กริยาเติม s: drink → drinks','ขั้นที่ 4 แทนค่า: My father drinks coffee every morning. = พ่อดื่มกาแฟทุกเช้า ✓'],
+d:'ตอบ drinks',e:['drinks ✓ he/she/it + V-s','drink ✗ ไม่เติม s ใช้กับ I/you/we/they','drinking ✗ V-ing ใช้เดี่ยว ๆ เป็นกริยาแท้ไม่ได้ ต้องมี is/am/are','is drink ✗ ผิดรูป ไม่มี is + V1'],
+f:'ประธานเอกพจน์ (he/she/it/ชื่อคน 1 คน) + กริยาเติม s ในปัจจุบัน',g:'คิดว่า My father เป็น "my" จึงไม่เติม s',h:'กิจวัตร + he/she/it → V-s/es'}},
+
+{id:'e83',s:'eng',t:'Past Simple',l:'eng-past',lv:'A',q:'She ___ to Chiang Mai last month.',ch:['went','goes','go','has gone'],a:0,x:{
+a:'มีคำบอกเวลาในอดีต last month ต้องใช้อดีต',
+b:'She ___ to Chiang Mai last month. = เธอ ___ เชียงใหม่ เมื่อเดือนที่แล้ว\nlast month = เดือนที่แล้ว (อดีต จบแล้ว)',
+c:['ขั้นที่ 1 หาคำบอกเวลา: last month → อดีตที่ระบุเวลาชัดเจน','ขั้นที่ 2 อดีตที่ระบุเวลา → Past Simple (V2)','ขั้นที่ 3 go เป็นกริยาไม่ปกติ: go → went → gone','ขั้นที่ 4 แทนค่า: She went to Chiang Mai last month. = เธอไปเชียงใหม่เมื่อเดือนที่แล้ว ✓'],
+d:'ตอบ went',e:['went ✓ V2 ของ go','goes ✗ ปัจจุบัน ขัดกับ last month','go ✗ ปัจจุบัน และ She ต้องเติม es','has gone ✗ Present Perfect ใช้กับคำบอกเวลาในอดีตที่ชัดเจน (last month) ไม่ได้'],
+f:'yesterday / last ... / ... ago / in 2020 → V2',g:'ใช้ has gone เพราะคิดว่า "ไปแล้ว"',h:'go – went – gone'}},
+
+{id:'e84',s:'eng',t:'Prepositions',l:'eng-prep',lv:'A',q:'I will meet you ___ the bus stop.',ch:['at','in','on','to'],a:0,x:{
+a:'เลือกบุพบทบอกสถานที่ที่เป็น "จุด" นัดพบ',
+b:'I will meet you ___ the bus stop. = ฉันจะพบคุณ ___ ป้ายรถเมล์',
+c:['ขั้นที่ 1 the bus stop = ป้ายรถเมล์ เป็นจุด/ตำแหน่งเฉพาะ','ขั้นที่ 2 สถานที่ที่เป็นจุด → at (at the door, at the station)','ขั้นที่ 3 in ใช้กับพื้นที่ปิดหรือกว้าง เช่น in the room, in Bangkok','ขั้นที่ 4 แทนค่า: I will meet you at the bus stop. ✓'],
+d:'ตอบ at',e:['at ✓ ใช้กับจุดหรือตำแหน่งเฉพาะ','in ✗ ใช้กับพื้นที่ล้อมรอบ/เมือง','on ✗ ใช้กับพื้นผิว เช่น on the table','to ✗ บอกทิศทางการเคลื่อนที่ ใช้กับ go/come ไม่ใช้กับ meet'],
+f:'at = จุด · in = ข้างใน/พื้นที่ใหญ่ · on = บนพื้นผิว',g:'ใช้ to เพราะคิดว่า "ไปที่"',h:'meet + at + จุดนัดพบ'}},
+
+{id:'e85',s:'eng',t:'Vocabulary: Synonym',l:'eng-vocab',lv:'A',q:'Choose the word closest in meaning to "begin".',ch:['start','finish','stop','delay'],a:0,x:{
+a:'หาคำที่มีความหมายใกล้เคียงกับ begin (เริ่ม)',
+b:'begin (บิกิน) = เริ่ม',
+c:['ขั้นที่ 1 แปลคำโจทย์: begin = เริ่มต้น','ขั้นที่ 2 แปลตัวเลือก: start = เริ่ม, finish = เสร็จ, stop = หยุด, delay = เลื่อน/ทำให้ช้า','ขั้นที่ 3 คำที่แปลเหมือนกันคือ start'],
+d:'ตอบ start',e:['start ✓ = เริ่ม','finish ✗ = เสร็จสิ้น (ตรงข้าม)','stop ✗ = หยุด','delay ✗ = เลื่อนออกไป'],
+f:'จับคู่จำ: begin = start / end = finish',g:'สับสน begin กับ before (บิฟอร์)',h:'begin – began – begun'}},
+
+{id:'e86',s:'eng',t:'Conversation',l:'eng-conv',lv:'A',q:'A: "Excuse me. How can I get to the post office?"\nB: "___"',ch:['Go straight and turn left at the corner.','Yes, I can.','It costs ten baht.','I am a postman.'],a:0,x:{
+a:'A ถามทาง ต้องเลือกคำตอบที่บอกทาง',
+b:'A: ขอโทษครับ ไปที่ทำการไปรษณีย์ได้อย่างไร\nHow can I get to ...? = ไป ... ได้อย่างไร (ถามทาง)',
+c:['ขั้นที่ 1 How can I get to ...? เป็นประโยคถามทาง','ขั้นที่ 2 คำตอบที่เหมาะสมต้องบอกเส้นทาง','ขั้นที่ 3 Go straight and turn left at the corner. = ตรงไปแล้วเลี้ยวซ้ายที่หัวมุม → ตอบตรงคำถาม'],
+d:'ตอบ Go straight and turn left at the corner.',e:['✓ บอกเส้นทาง','Yes, I can. ✗ ตอบแบบ Yes/No แต่คำถามขึ้นต้นด้วย How','It costs ten baht. ✗ บอกราคา','I am a postman. ✗ บอกอาชีพ ไม่เกี่ยวกับการถามทาง'],
+f:'How can I get to ...? / Where is ...? → ตอบด้วย go straight, turn left/right, it\'s next to ...',g:'เห็นคำว่า can แล้วตอบ Yes, I can.',h:'คำถาม Wh-/How ไม่ตอบด้วย Yes/No'}},
+
+{id:'e87',s:'eng',t:'Present Perfect',l:'eng-perfect',lv:'B',q:'She has worked here ___ five years.',ch:['for','since','ago','during'],a:0,x:{
+a:'เลือกคำบอก "ช่วงระยะเวลา" ที่ใช้กับ Present Perfect',
+b:'She has worked here ___ five years. = เธอทำงานที่นี่มา ___ 5 ปี\nfive years = ระยะเวลา (นานเท่าไร)',
+c:['ขั้นที่ 1 has worked = Present Perfect บอกสิ่งที่ทำมาจนถึงตอนนี้','ขั้นที่ 2 ดูคำหลังช่องว่าง: five years เป็น "ช่วงเวลา" ไม่ใช่ "จุดเริ่มต้น"','ขั้นที่ 3 ช่วงเวลา → for / จุดเริ่มต้น (2020, Monday) → since','ขั้นที่ 4 แทนค่า: She has worked here for five years. ✓'],
+d:'ตอบ for',e:['for ✓ + ระยะเวลา','since ✗ ต้องตามด้วยจุดเวลา เช่น since 2020','ago ✗ ใช้กับ Past Simple และวางหลังเวลา เช่น five years ago','during ✗ แปลว่า "ระหว่าง" ตามด้วยเหตุการณ์ เช่น during the meeting'],
+f:'for + ระยะเวลา (3 days, 5 years) / since + จุดเวลา (2020, last week)',g:'ใช้ since กับทุกอย่างที่เป็นเวลา',h:'have/has + V3 + for + ช่วงเวลา'}},
+
+{id:'e88',s:'eng',t:'Passive Voice',l:'eng-passive',lv:'B',q:'The documents must ___ before Friday.',ch:['be signed','sign','signed','be signing'],a:0,x:{
+a:'ประธาน (documents) ถูกกระทำ หลัง must ต้องใช้รูป Passive',
+b:'The documents must ___ before Friday. = เอกสารต้อง ___ ก่อนวันศุกร์\nเอกสารเซ็นเองไม่ได้ → ถูกเซ็น',
+c:['ขั้นที่ 1 ประธาน The documents ทำกริยา sign เองไม่ได้ → ถูกกระทำ → Passive','ขั้นที่ 2 Passive = be + V3','ขั้นที่ 3 หลัง Modal (must) ใช้ be รูปเดิม → must be + V3','ขั้นที่ 4 sign → signed: The documents must be signed before Friday. = เอกสารต้องได้รับการลงนามก่อนวันศุกร์ ✓'],
+d:'ตอบ be signed',e:['be signed ✓ must + be + V3','sign ✗ Active แปลว่าเอกสารเป็นผู้เซ็นเอง','signed ✗ หลัง must ต้องใช้ V1/be ไม่ใช้ V3 ตรง ๆ','be signing ✗ เป็น Active Continuous ยังแปลว่าเอกสารเซ็นเอง'],
+f:'Modal + be + V3 (must be done, can be used, will be sent)',g:'ใส่ signed ต่อจาก must เลย ลืม be',h:'ประธานเป็นสิ่งของที่ทำเองไม่ได้ → คิดถึง Passive ก่อน'}},
+
+{id:'e89',s:'eng',t:'Gerund / Infinitive',l:'eng-gerund',lv:'B',q:'I look forward to ___ from you.',ch:['hearing','hear','heard','be heard'],a:0,x:{
+a:'look forward to เป็นสำนวนที่ to เป็นบุพบท ตามด้วย V-ing',
+b:'I look forward to ___ from you. = ฉันตั้งตารอที่จะได้ ___ จากคุณ (ใช้ปิดท้ายอีเมลราชการบ่อย)',
+c:['ขั้นที่ 1 look forward to = ตั้งตารอ','ขั้นที่ 2 to ในสำนวนนี้เป็นบุพบท (preposition) ไม่ใช่ to ของ infinitive','ขั้นที่ 3 หลังบุพบทต้องใช้คำนามหรือ V-ing','ขั้นที่ 4 แทนค่า: I look forward to hearing from you. = หวังว่าจะได้รับการติดต่อกลับจากคุณ ✓'],
+d:'ตอบ hearing',e:['hearing ✓ บุพบท to + V-ing','hear ✗ ใช้เมื่อ to เป็น infinitive แต่ในสำนวนนี้ไม่ใช่','heard ✗ V2/V3 ใช้หลังบุพบทไม่ได้','be heard ✗ Passive ไม่ตรงความหมาย'],
+f:'สำนวน to + V-ing: look forward to, be used to, object to, be committed to',g:'เห็น to แล้วใส่ V1 ทันที',h:'look forward to + V-ing'}},
+
+{id:'e90',s:'eng',t:'Relative Clauses',l:'eng-relative',lv:'B',q:'The officer ___ I spoke to was very helpful.',ch:['whom','whose','which','where'],a:0,x:{
+a:'เลือกคำเชื่อมขยายคน (The officer) ที่ทำหน้าที่เป็นกรรมใน clause',
+b:'The officer [___ I spoke to] was very helpful. = เจ้าหน้าที่ [ที่ฉันคุยด้วย] ช่วยเหลือดีมาก\nใน clause: I spoke to (him) → เจ้าหน้าที่เป็นกรรม',
+c:['ขั้นที่ 1 คำที่ถูกขยายคือ The officer = คน','ขั้นที่ 2 ใน clause มีประธานแล้ว (I) → คนนั้นเป็นกรรมของ spoke to','ขั้นที่ 3 คน + กรรม → whom (หรือ who/that ในภาษาพูด)','ขั้นที่ 4 แทนค่า: The officer whom I spoke to was very helpful. ✓'],
+d:'ตอบ whom',e:['whom ✓ ขยายคนที่เป็นกรรม','whose ✗ บอกความเป็นเจ้าของ ต้องตามด้วยคำนาม เช่น whose car','which ✗ ใช้กับสิ่งของ/สัตว์','where ✗ ใช้กับสถานที่'],
+f:'who = คน (ประธาน) · whom = คน (กรรม) · which = สิ่งของ · whose + นาม = ของ',g:'เลือก which เพราะไม่ได้ดูว่าคำที่ขยายเป็นคน',h:'คน + มีประธานใน clause แล้ว → whom'}},
+
+{id:'e91',s:'eng',t:'Conditional',l:'eng-cond',lv:'B',q:'If she ___ harder, she will pass the exam.',ch:['studies','studied','will study','had studied'],a:0,x:{
+a:'ประโยคเงื่อนไข มี will ในประโยคหลัก → If แบบที่ 1',
+b:'If she ___ harder, she will pass the exam. = ถ้าเธอ ___ หนักขึ้น เธอจะสอบผ่าน',
+c:['ขั้นที่ 1 ประโยคหลังมี will pass → เป็นเรื่องที่เป็นไปได้ในอนาคต = If แบบที่ 1','ขั้นที่ 2 สูตร: If + Present Simple, S + will + V1','ขั้นที่ 3 ประธาน she → study เปลี่ยน y เป็น i เติม es → studies','ขั้นที่ 4 แทนค่า: If she studies harder, she will pass the exam. ✓'],
+d:'ตอบ studies',e:['studies ✓ If แบบที่ 1 ใช้ Present Simple','studied ✗ ใช้กับ If แบบที่ 2 (คู่กับ would)','will study ✗ ห้ามใช้ will ใน If-clause','had studied ✗ ใช้กับ If แบบที่ 3 (คู่กับ would have V3)'],
+f:'If 1: If + V1/V-s, will + V1',g:'ใส่ will ทั้งสองฝั่ง',h:'ฝั่ง If ไม่ใช้ will'}},
+
+{id:'e92',s:'eng',t:'Vocabulary: Confused Words',l:'eng-vocab',lv:'B',q:'Could you ___ me your pen for a minute?',ch:['lend','borrow','rent','give back'],a:0,x:{
+a:'แยก lend (ให้ยืม) กับ borrow (ขอยืม)',
+b:'Could you ___ me your pen for a minute? = คุณช่วย ___ ปากกาให้ฉันสักครู่ได้ไหม\nโครงสร้าง: ___ + me (ผู้รับ) + your pen',
+c:['ขั้นที่ 1 ผู้พูดอยากได้ปากกา ผู้ฟังเป็นเจ้าของปากกา','ขั้นที่ 2 ผู้ฟังเป็นฝ่าย "ให้ยืม" → lend','ขั้นที่ 3 โครงสร้าง lend + คน + สิ่งของ ตรงกับ lend me your pen','ขั้นที่ 4 ถ้าใช้ borrow ต้องพูดว่า Can I borrow your pen?'],
+d:'ตอบ lend',e:['lend ✓ = ให้ยืม (lend sb sth)','borrow ✗ = ขอยืม ผู้ยืมเป็นประธาน และไม่ตามด้วย me','rent ✗ = เช่า (เสียเงิน)','give back ✗ = คืน ใช้เมื่อเคยยืมไปแล้ว'],
+f:'lend = ให้ยืม (ออกจากเรา) · borrow = ขอยืม (เข้ามาที่เรา)',g:'แปลไทยว่า "ยืม" เหมือนกันจึงสลับกัน',h:'Could you lend me ...? = Can I borrow ...?'}},
+
+{id:'e93',s:'eng',t:'Comparisons',l:'eng-compare',lv:'C',q:'The more you practise, the ___ you become.',ch:['better','best','good','well'],a:0,x:{
+a:'โครงสร้าง The + ขั้นกว่า ..., the + ขั้นกว่า ... (ยิ่ง...ยิ่ง...)',
+b:'The more you practise, the ___ you become. = ยิ่งคุณฝึกมาก คุณก็ยิ่ง ___',
+c:['ขั้นที่ 1 สังเกต The more ... the ___ → สำนวน "ยิ่ง...ยิ่ง..."','ขั้นที่ 2 ทั้งสองฝั่งต้องเป็นขั้นกว่า (comparative)','ขั้นที่ 3 become ตามด้วย adjective → good → ขั้นกว่า better','ขั้นที่ 4 แทนค่า: The more you practise, the better you become. = ยิ่งฝึกมากยิ่งเก่งขึ้น ✓'],
+d:'ตอบ better',e:['better ✓ ขั้นกว่าของ good','best ✗ ขั้นสุด ใช้ในโครงสร้างนี้ไม่ได้','good ✗ ขั้นปกติ ต้องเป็นขั้นกว่า','well ✗ เป็น adverb ขั้นปกติ และหลัง become ต้องใช้ adjective'],
+f:'The + ขั้นกว่า + S + V, the + ขั้นกว่า + S + V',g:'เลือก best เพราะคิดว่า "ดีที่สุด"',h:'good – better – best'}},
+
+{id:'e94',s:'eng',t:'Subject-Verb Agreement',l:'eng-sva',lv:'B',q:'Mathematics ___ my favourite subject.',ch:['is','are','were','have'],a:0,x:{
+a:'ชื่อวิชาที่ลงท้ายด้วย -s เป็นเอกพจน์',
+b:'Mathematics ___ my favourite subject. = คณิตศาสตร์ ___ วิชาที่ฉันชอบที่สุด',
+c:['ขั้นที่ 1 Mathematics ลงท้ายด้วย s แต่เป็น "ชื่อวิชา" 1 วิชา','ขั้นที่ 2 ชื่อวิชา (Mathematics, Physics, Economics) และ news ถือเป็นเอกพจน์','ขั้นที่ 3 เอกพจน์ + ปัจจุบัน → is','ขั้นที่ 4 แทนค่า: Mathematics is my favourite subject. ✓'],
+d:'ตอบ is',e:['is ✓ ชื่อวิชาเป็นเอกพจน์','are ✗ ใช้กับพหูพจน์','were ✗ พหูพจน์และเป็นอดีต','have ✗ แปลว่า "มี" ไม่เข้ากับความหมาย'],
+f:'เอกพจน์แม้ลงท้าย s: ชื่อวิชา (-ics), news, ชื่อประเทศ the United States',g:'เห็น s แล้วคิดว่าเป็นพหูพจน์',h:'Mathematics / Economics / news + is'}},
+
+{id:'e95',s:'eng',t:'Modal Verbs',l:'eng-modal',lv:'A',q:'You look tired. You ___ take a rest.',ch:['should','must not','can\'t','needn\'t'],a:0,x:{
+a:'เลือก Modal ที่ใช้ "แนะนำ" ให้ทำ',
+b:'You look tired. You ___ take a rest. = คุณดูเหนื่อย คุณ ___ พักผ่อน',
+c:['ขั้นที่ 1 ประโยคแรกบอกสภาพ: ดูเหนื่อย','ขั้นที่ 2 ประโยคที่สองเป็นคำแนะนำให้พัก','ขั้นที่ 3 Modal ที่ใช้แนะนำ = should (ควร)','ขั้นที่ 4 แทนค่า: You should take a rest. = คุณควรพักผ่อน ✓'],
+d:'ตอบ should',e:['should ✓ = ควร (แนะนำ)','must not ✗ = ห้าม ขัดกับเหตุผล','can\'t ✗ = ไม่สามารถ/เป็นไปไม่ได้','needn\'t ✗ = ไม่จำเป็นต้อง ขัดกับสถานการณ์'],
+f:'should = ควร · must = ต้อง · must not = ห้าม · needn\'t = ไม่จำเป็น',g:'สับสน must not (ห้าม) กับ don\'t have to (ไม่จำเป็น)',h:'แนะนำ → should + V1'}},
+
+{id:'e96',s:'eng',t:'Phrasal Verbs',l:'eng-phrasal',lv:'B',q:'The plane will ___ at 10 a.m., so please be at the gate by 9:30.',ch:['take off','take after','take up','take over'],a:0,x:{
+a:'เลือก phrasal verb ที่หมายถึง "เครื่องบินขึ้น"',
+b:'The plane will ___ at 10 a.m. = เครื่องบินจะ ___ เวลา 10 โมง ดังนั้นโปรดมาที่ประตูก่อน 9:30',
+c:['ขั้นที่ 1 ประธานคือ The plane และบริบทคือเวลาออกเดินทาง','ขั้นที่ 2 take off = (เครื่องบิน) ขึ้น/ออกบิน','ขั้นที่ 3 ตัวเลือกอื่นมีความหมายไม่เกี่ยวกับเครื่องบิน','ขั้นที่ 4 แทนค่า: The plane will take off at 10 a.m. ✓'],
+d:'ตอบ take off',e:['take off ✓ = เครื่องบินขึ้น / ถอด (เสื้อผ้า)','take after ✗ = หน้าตา/นิสัยเหมือน (พ่อแม่)','take up ✗ = เริ่มทำเป็นงานอดิเรก / ใช้พื้นที่','take over ✗ = เข้ารับช่วง/เข้าควบคุม'],
+f:'take off ↔ land (ลงจอด)',g:'เลือก take over เพราะคุ้นคำ',h:'plane + take off'}},
+
+{id:'e97',s:'eng',t:'Vocabulary: Confused Words',l:'eng-vocab',lv:'C',q:'The government plans to ___ taxes on luxury goods next year.',ch:['raise','rise','arise','rose'],a:0,x:{
+a:'แยก raise (ยกขึ้น/เพิ่ม มีกรรม) กับ rise (ขึ้นเอง ไม่มีกรรม)',
+b:'The government plans to ___ taxes on luxury goods next year. = รัฐบาลวางแผนจะ ___ ภาษีสินค้าฟุ่มเฟือยปีหน้า\nหลังช่องว่างมีกรรม: taxes',
+c:['ขั้นที่ 1 หลังช่องว่างมีคำนาม taxes ซึ่งเป็น "กรรม" ที่ถูกเพิ่ม','ขั้นที่ 2 กริยาที่มีกรรม (transitive) = raise / กริยาที่ไม่มีกรรม = rise','ขั้นที่ 3 หลัง plans to ต้องใช้ V1 → raise','ขั้นที่ 4 แทนค่า: The government plans to raise taxes ... ✓'],
+d:'ตอบ raise',e:['raise ✓ = ทำให้สูงขึ้น ต้องมีกรรม','rise ✗ = ขึ้นเอง ไม่มีกรรม เช่น Prices rise.','arise ✗ = เกิดขึ้น (ปัญหา) ไม่มีกรรม','rose ✗ เป็น V2 ของ rise และหลัง to ต้องใช้ V1'],
+f:'raise + กรรม (raise taxes, raise your hand) / rise ไม่มีกรรม (the sun rises)',g:'แปลไทยว่า "ขึ้น" เหมือนกัน',h:'raise – raised – raised / rise – rose – risen'}},
+
+{id:'e98',s:'eng',t:'Conditional',l:'eng-cond',lv:'C',q:'If I had known about the meeting, I ___ it.',ch:['would have attended','will attend','would attend','attended'],a:0,x:{
+a:'If-clause เป็น had + V3 → If แบบที่ 3 (สมมติตรงข้ามอดีต)',
+b:'If I had known about the meeting, I ___ it. = ถ้าฉันรู้เรื่องประชุม (แต่ความจริงไม่รู้) ฉันก็คง ___ ไปแล้ว',
+c:['ขั้นที่ 1 had known = Past Perfect ในฝั่ง If → If แบบที่ 3','ขั้นที่ 2 If 3 พูดถึงอดีตที่ไม่ได้เกิดขึ้นจริง','ขั้นที่ 3 สูตร: If + had V3, S + would have + V3','ขั้นที่ 4 attend → attended: I would have attended it. ✓'],
+d:'ตอบ would have attended',e:['would have attended ✓ คู่กับ had known','will attend ✗ If แบบที่ 1','would attend ✗ If แบบที่ 2 (ปัจจุบันสมมติ)','attended ✗ Past Simple ไม่ใช่โครงสร้างเงื่อนไข'],
+f:'If 1: V1 → will V1 · If 2: V2 → would V1 · If 3: had V3 → would have V3',g:'เลือก would attend เพราะเห็น would',h:'had V3 คู่กับ would have V3'}},
+
+{id:'e99',s:'eng',t:'Parallel Structure',l:'eng-gerund',lv:'B',q:'She likes reading, swimming, and ___.',ch:['cooking','to cook','cook','cooked'],a:0,x:{
+a:'Parallel Structure: สิ่งที่เชื่อมด้วย and ต้องเป็นรูปเดียวกัน',
+b:'She likes reading, swimming, and ___. = เธอชอบอ่านหนังสือ ว่ายน้ำ และ ___\nรายการที่ 1–2 เป็น V-ing: reading, swimming',
+c:['ขั้นที่ 1 หารายการที่เชื่อมด้วย and: reading, swimming, ___','ขั้นที่ 2 สองรายการแรกเป็น V-ing','ขั้นที่ 3 รายการสุดท้ายต้องเป็นรูปเดียวกัน → V-ing','ขั้นที่ 4 แทนค่า: She likes reading, swimming, and cooking. ✓'],
+d:'ตอบ cooking',e:['cooking ✓ เป็น V-ing เหมือนรายการอื่น','to cook ✗ like + to V ใช้ได้ แต่ไม่ขนานกับ reading, swimming','cook ✗ V1 ไม่ขนาน','cooked ✗ V2/V3 ไม่ขนาน'],
+f:'A, B, and C ต้องเป็นชนิดและรูปเดียวกัน (นาม-นาม, V-ing–V-ing, to V–to V)',g:'ดูแค่ like แล้วเลือก to cook',h:'Parallel: ดูรายการก่อนหน้า and แล้วทำให้เหมือนกัน'}},
+
+{id:'e100',s:'eng',t:'Parallel Structure',l:'eng-gerund',lv:'C',q:'The new online system is fast, cheap, and ___.',ch:['easy to use','it is easy to use','ease of use','easily'],a:0,x:{
+a:'Parallel Structure ของคำคุณศัพท์ที่เชื่อมด้วย and',
+b:'The new online system is fast, cheap, and ___. = ระบบออนไลน์ใหม่ เร็ว ถูก และ ___\nfast, cheap = adjective',
+c:['ขั้นที่ 1 รายการหลัง is: fast, cheap, ___','ขั้นที่ 2 fast และ cheap เป็น adjective (คำคุณศัพท์)','ขั้นที่ 3 รายการที่สามต้องเป็น adjective (phrase) เช่นกัน → easy to use','ขั้นที่ 4 แทนค่า: ... is fast, cheap, and easy to use. = เร็ว ถูก และใช้ง่าย ✓'],
+d:'ตอบ easy to use',e:['easy to use ✓ adjective phrase ขนานกับ fast, cheap','it is easy to use ✗ เป็นประโยคเต็ม ไม่ขนาน','ease of use ✗ เป็นคำนาม ไม่ขนานกับ adjective','easily ✗ เป็น adverb ใช้หลัง is ไม่ได้'],
+f:'หลัง and ต้องเป็นชนิดคำเดียวกับรายการก่อนหน้า',g:'เลือกตัวเลือกที่ยาวและฟังดูสมบูรณ์ (it is easy to use)',h:'adj, adj, and adj'}},
+
+{id:'e101',s:'eng',t:'Inversion',l:'eng-svo',lv:'C',q:'Not only ___ late, but he also forgot the documents.',ch:['did he arrive','he arrived','he did arrive','arrived he'],a:0,x:{
+a:'Not only ขึ้นต้นประโยค ต้องสลับกริยาช่วยมาไว้หน้าประธาน (Inversion)',
+b:'Not only ___ late, but he also forgot the documents. = เขาไม่เพียงมาสาย แต่ยังลืมเอกสารด้วย',
+c:['ขั้นที่ 1 คำปฏิเสธ/จำกัด (Not only, Never, Rarely) ขึ้นต้นประโยค → ต้องใช้รูปคำถาม','ขั้นที่ 2 ประโยคเดิม: he arrived late (Past Simple)','ขั้นที่ 3 รูปคำถามของ Past Simple: did + he + V1','ขั้นที่ 4 แทนค่า: Not only did he arrive late, but he also forgot the documents. ✓'],
+d:'ตอบ did he arrive',e:['did he arrive ✓ กริยาช่วย + ประธาน + V1','he arrived ✗ ไม่ได้สลับ (ใช้ได้เฉพาะเมื่อ Not only ไม่ได้อยู่ต้นประโยค)','he did arrive ✗ ยังไม่สลับ','arrived he ✗ สลับผิด ต้องใช้กริยาช่วย did'],
+f:'Not only / Never / Rarely / Hardly ต้นประโยค → กริยาช่วย + S + V',g:'เติมประโยคปกติ he arrived เพราะคุ้นกว่า',h:'Not only + did/does/is + S ..., but S also ...'}},
+
+{id:'e102',s:'eng',t:'Reported Speech',l:'eng-reported',lv:'C',q:'She said, "I will call you tomorrow."\n→ She said that she ___ me the next day.',ch:['would call','will call','calls','has called'],a:0,x:{
+a:'เปลี่ยนเป็นคำพูดทางอ้อม กริยานำ said เป็นอดีต ต้องถอย tense',
+b:'"I will call you tomorrow." = "ฉันจะโทรหาคุณพรุ่งนี้"\nกริยานำ: said (อดีต)\ntomorrow → the next day',
+c:['ขั้นที่ 1 กริยานำ said เป็นอดีต → ถอย tense ในประโยคที่ถูกรายงาน','ขั้นที่ 2 will ถอยเป็น would','ขั้นที่ 3 you → me (ผู้ฟังคือ "ฉัน" ที่กำลังเล่า) และ tomorrow → the next day','ขั้นที่ 4 แทนค่า: She said that she would call me the next day. ✓'],
+d:'ตอบ would call',e:['would call ✓ will → would','will call ✗ ไม่ได้ถอย tense','calls ✗ เปลี่ยนความหมายเป็นปัจจุบัน','has called ✗ Present Perfect ไม่ตรงกับ will'],
+f:'ถอย tense: am/is → was · will → would · can → could · V1 → V2',g:'เปลี่ยนแค่สรรพนามแต่ลืมถอย will',h:'said + (that) + will → would'}},
+
+{id:'e103',s:'eng',t:'Gerund / Infinitive',l:'eng-gerund',lv:'C',q:'He stopped ___ because it was bad for his health.',ch:['smoking','to smoke','smoke','smoked'],a:0,x:{
+a:'stop + V-ing กับ stop + to V ความหมายต่างกัน',
+b:'He stopped ___ because it was bad for his health. = เขาหยุด ___ เพราะมันไม่ดีต่อสุขภาพ',
+c:['ขั้นที่ 1 stop + V-ing = เลิก/หยุดทำสิ่งนั้น','ขั้นที่ 2 stop + to V = หยุด (สิ่งที่ทำอยู่) เพื่อไปทำอีกอย่าง','ขั้นที่ 3 เหตุผล "ไม่ดีต่อสุขภาพ" แสดงว่าเขาเลิกสูบบุหรี่','ขั้นที่ 4 แทนค่า: He stopped smoking because it was bad for his health. = เขาเลิกสูบบุหรี่ ✓'],
+d:'ตอบ smoking',e:['smoking ✓ stop + V-ing = เลิกทำ','to smoke ✗ แปลว่า "หยุดเพื่อจะสูบ" ขัดกับเหตุผล','smoke ✗ stop ตามด้วย V1 ไม่ได้','smoked ✗ stop ตามด้วย V2 ไม่ได้'],
+f:'คู่ที่ความหมายเปลี่ยน: stop, remember, forget, try + V-ing / to V',g:'เลือก to smoke เพราะคุ้นกับ to + V',h:'stop smoking = เลิกสูบ / stop to smoke = หยุดเพื่อสูบ'}},
+
+{id:'e104',s:'eng',t:'Idioms',l:'eng-vocab',lv:'B',q:'"The test was a piece of cake for her."\nThe phrase "a piece of cake" means ___.',ch:['very easy','very delicious','very long','very expensive'],a:0,x:{
+a:'สำนวน (idiom) ไม่แปลตามตัวอักษร',
+b:'The test was a piece of cake for her. = ข้อสอบนั้น ___ สำหรับเธอ\na piece of cake แปลตรงตัว = เค้กหนึ่งชิ้น แต่เป็นสำนวน',
+c:['ขั้นที่ 1 ประธานคือ The test (ข้อสอบ) ซึ่งกินไม่ได้ → ไม่ได้หมายถึงเค้กจริง','ขั้นที่ 2 สำนวน a piece of cake = ง่ายมาก','ขั้นที่ 3 แทนความหมาย: ข้อสอบนั้นง่ายมากสำหรับเธอ ✓'],
+d:'ตอบ very easy',e:['very easy ✓ ความหมายของสำนวน','very delicious ✗ แปลตามตัวอักษร (อร่อย) ไม่เข้ากับข้อสอบ','very long ✗ ไม่เกี่ยว','very expensive ✗ ไม่เกี่ยว'],
+f:'สำนวนที่พบบ่อย: a piece of cake = ง่ายมาก, break the ice = ทำให้บรรยากาศผ่อนคลาย, on time = ตรงเวลา',g:'แปลตามตัวอักษร',h:'idiom: ดูบริบทว่าความหมายตรงตัวเป็นไปได้ไหม'}},
+
+{id:'e105',s:'eng',t:'Idioms',l:'eng-vocab',lv:'C',q:'"Please keep me in the loop about the new project."\nThe speaker wants to ___.',ch:['be kept informed','be left alone','work alone','stop the project'],a:0,x:{
+a:'ตีความสำนวน keep someone in the loop ที่ใช้บ่อยในที่ทำงาน',
+b:'Please keep me in the loop about the new project. = โปรด "keep me in the loop" เรื่องโครงการใหม่\nthe loop = วงการสื่อสาร/วงที่รับรู้ข้อมูล',
+c:['ขั้นที่ 1 อยู่ "ใน loop" = อยู่ในวงที่ได้รับข้อมูล','ขั้นที่ 2 keep me in the loop = แจ้งความคืบหน้าให้ฉันรู้ด้วย','ขั้นที่ 3 ผู้พูดต้องการได้รับข้อมูลอยู่เสมอ → be kept informed'],
+d:'ตอบ be kept informed',e:['be kept informed ✓ = ได้รับแจ้งข้อมูลอยู่เสมอ','be left alone ✗ ตรงข้าม (อยากอยู่คนเดียว)','work alone ✗ ไม่เกี่ยว','stop the project ✗ ไม่มีความหมายนี้'],
+f:'keep sb in the loop = keep sb informed = keep sb updated',g:'แปล loop ว่า "วงวน" แล้วเดาว่าติดอยู่',h:'ใช้บ่อยในอีเมลงาน: Please keep me in the loop.'}},
+
+{id:'e106',s:'eng',t:'Idioms',l:'eng-vocab',lv:'B',q:'"Don\'t worry about the budget cut. We are all in the same boat."\nThis means ___.',ch:['everyone has the same problem','everyone is on a boat trip','everyone has a lot of money','everyone agrees with the cut'],a:0,x:{
+a:'ตีความสำนวน in the same boat',
+b:'Don\'t worry about the budget cut. We are all in the same boat. = อย่ากังวลเรื่องถูกตัดงบเลย เราทุกคน "อยู่ในเรือลำเดียวกัน"',
+c:['ขั้นที่ 1 บริบท: ถูกตัดงบ (ปัญหา)','ขั้นที่ 2 in the same boat = อยู่ในสถานการณ์ลำบากเดียวกัน','ขั้นที่ 3 ความหมาย: ทุกคนเจอปัญหาเดียวกัน ไม่ได้เจอคนเดียว'],
+d:'ตอบ everyone has the same problem',e:['✓ ความหมายของสำนวน','✗ แปลตามตัวอักษร','✗ ขัดกับบริบทตัดงบ','✗ ไม่ได้พูดถึงการเห็นด้วย'],
+f:'in the same boat = ประสบปัญหาเดียวกัน',g:'แปลตรงตัวว่าอยู่บนเรือ',h:'สำนวนเกี่ยวกับปัญหา: in the same boat, in hot water (มีปัญหา)'}},
+
+{id:'e107',s:'eng',t:'Vocabulary: Synonym',l:'eng-vocab',lv:'C',q:'Choose the word closest in meaning to "mandatory".',ch:['compulsory','optional','temporary','voluntary'],a:0,x:{
+a:'หาคำพ้องความหมายของ mandatory (ภาคบังคับ)',
+b:'mandatory (แมน-ดะ-ทอ-รี) = ที่บังคับ ต้องทำ เช่น Wearing a helmet is mandatory.',
+c:['ขั้นที่ 1 mandatory = บังคับ ต้องทำตามกฎ','ขั้นที่ 2 แปลตัวเลือก: compulsory = ภาคบังคับ, optional = ไม่บังคับ/เลือกได้, temporary = ชั่วคราว, voluntary = สมัครใจ','ขั้นที่ 3 คำที่ความหมายเดียวกัน = compulsory'],
+d:'ตอบ compulsory',e:['compulsory ✓ = บังคับ','optional ✗ = เลือกได้ (ตรงข้าม)','temporary ✗ = ชั่วคราว','voluntary ✗ = สมัครใจ (ตรงข้าม)'],
+f:'mandatory = compulsory = required = obligatory',g:'เดาจากเสียง "man" ว่าเกี่ยวกับคน',h:'ศัพท์ราชการ: mandatory training = การฝึกอบรมภาคบังคับ'}},
+
+{id:'e108',s:'eng',t:'Vocabulary: Antonym',l:'eng-vocab',lv:'C',q:'Choose the word opposite in meaning to "reluctant".',ch:['willing','unwilling','hesitant','slow'],a:0,x:{
+a:'หาคำตรงข้ามของ reluctant (ไม่เต็มใจ)',
+b:'reluctant (รี-ลัก-ทันท์) = ไม่เต็มใจ ลังเล เช่น He was reluctant to sign.',
+c:['ขั้นที่ 1 reluctant = ไม่เต็มใจ','ขั้นที่ 2 แปลตัวเลือก: willing = เต็มใจ, unwilling = ไม่เต็มใจ, hesitant = ลังเล, slow = ช้า','ขั้นที่ 3 ตรงข้ามของ "ไม่เต็มใจ" = "เต็มใจ" → willing'],
+d:'ตอบ willing',e:['willing ✓ = เต็มใจ (ตรงข้าม)','unwilling ✗ = ไม่เต็มใจ (ความหมายเดียวกัน)','hesitant ✗ = ลังเล (ใกล้เคียง)','slow ✗ = ช้า ไม่ใช่คู่ตรงข้าม'],
+f:'ระวัง: โจทย์ถาม opposite ตัวเลือกที่ความหมายเหมือนจะเป็นตัวลวง',g:'เลือก unwilling เพราะอ่านโจทย์ไม่ครบว่าถาม opposite',h:'reluctant ↔ willing / eager'}},
+
+{id:'e109',s:'eng',t:'Word Formation',l:'eng-pos',lv:'C',q:'After a long discussion, the committee made a final ___ to approve the budget.',ch:['decision','decide','decisive','decisively'],a:0,x:{
+a:'ช่องว่างหลัง a final ต้องเป็นคำนาม',
+b:'the committee made a final ___ = คณะกรรมการได้ทำ ___ ขั้นสุดท้าย\na + final (adjective) + ___ → ต้องเป็นนาม',
+c:['ขั้นที่ 1 หน้าช่องว่าง: a (article) + final (adjective)','ขั้นที่ 2 article + adjective ต้องตามด้วยคำนาม','ขั้นที่ 3 ตระกูลคำ: decide (V), decision (N), decisive (Adj), decisively (Adv)','ขั้นที่ 4 คำนาม = decision: made a final decision = ตัดสินใจขั้นสุดท้าย ✓'],
+d:'ตอบ decision',e:['decision ✓ คำนาม (-sion)','decide ✗ กริยา','decisive ✗ คำคุณศัพท์ (เด็ดขาด)','decisively ✗ คำกริยาวิเศษณ์ (-ly)'],
+f:'-tion/-sion/-ment/-ness = นาม · -ive/-ful/-al = คุณศัพท์ · -ly = กริยาวิเศษณ์',g:'เลือก decide เพราะความหมายตรง แต่ผิดชนิดคำ',h:'make a decision = ตัดสินใจ'}},
+
+{id:'e110',s:'eng',t:'Error Identification',l:'eng-sva',lv:'C',q:'Find the error: "The number of applicants (A) have (B) increased (C) sharply (D) this year."',ch:['have','increased','sharply','this year'],a:0,x:{
+a:'หาจุดผิดเรื่องความสอดคล้องของประธานกับกริยา',
+b:'ประธานแท้ = The number (จำนวน) ไม่ใช่ applicants\nThe number of applicants = จำนวนผู้สมัคร',
+c:['ขั้นที่ 1 หาประธานแท้: The number of applicants → คำหลักคือ number','ขั้นที่ 2 The number of + นามพหูพจน์ ถือเป็นเอกพจน์ (จำนวนเป็นค่าเดียว)','ขั้นที่ 3 เอกพจน์ต้องใช้ has ไม่ใช่ have → (A) ผิด','ขั้นที่ 4 ประโยคที่ถูก: The number of applicants has increased sharply this year. = จำนวนผู้สมัครเพิ่มขึ้นอย่างมากในปีนี้'],
+d:'ตอบ (A) have (ต้องเป็น has)',e:['have ✓ ผิด เพราะ The number เป็นเอกพจน์','increased ✗ ถูกแล้ว (has + V3)','sharply ✗ ถูกแล้ว (adverb ขยาย increased)','this year ✗ ถูกแล้ว'],
+f:'The number of + N พหูพจน์ → เอกพจน์ / A number of + N พหูพจน์ → พหูพจน์',g:'เห็น applicants ติดกับกริยาจึงคิดว่าเป็นพหูพจน์',h:'The number ... has / A number of ... have'}},
+
+{id:'e111',s:'eng',t:'Error Identification',l:'eng-cond',lv:'C',q:'Find the error: "If he (A) will come (B) tomorrow, we (C) will discuss (D) the plan together."',ch:['will come','tomorrow','will discuss','the plan together'],a:0,x:{
+a:'หาจุดผิดในประโยคเงื่อนไขแบบที่ 1',
+b:'If-clause: If he will come tomorrow\nMain clause: we will discuss the plan together',
+c:['ขั้นที่ 1 ประโยคหลังมี will discuss → If แบบที่ 1','ขั้นที่ 2 If แบบที่ 1: ฝั่ง If ใช้ Present Simple ไม่ใช้ will','ขั้นที่ 3 will come ต้องเป็น comes → (A) ผิด','ขั้นที่ 4 ประโยคที่ถูก: If he comes tomorrow, we will discuss the plan together. = ถ้าเขามาพรุ่งนี้ เราจะหารือแผนกัน'],
+d:'ตอบ (A) will come (ต้องเป็น comes)',e:['will come ✓ ผิด เพราะฝั่ง If ห้ามใช้ will','tomorrow ✗ ถูกแล้ว','will discuss ✗ ถูกแล้ว (ฝั่งผลใช้ will)','the plan together ✗ ถูกแล้ว'],
+f:'If + Present Simple, will + V1 (แม้จะพูดถึงอนาคต)',g:'คิดว่าอนาคตต้องใช้ will ทั้งสองฝั่ง',h:'ฝั่ง If: comes ไม่ใช่ will come'}},
+
+{id:'e112',s:'eng',t:'Reading: Main Idea',l:'eng-reading',lv:'C',q:'Read the passage.\n\n"In recent years, many government offices have started to accept documents in digital form. Citizens can now upload their documents online instead of bringing paper copies to the office. However, officers still have to check that each digital document is genuine before they approve a request. This change saves time for both citizens and officers, and it also reduces the amount of paper used."\n\nWhat is the passage mainly about?',ch:['Government offices accepting digital documents and its benefits','How to make paper copies of documents','Why officers do not trust citizens','The cost of building a new office'],a:0,x:{
+a:'ถาม Main Idea (ใจความสำคัญของทั้งเรื่อง)',
+b:'แปล:\n• ช่วงหลายปีมานี้ หน่วยงานราชการหลายแห่งเริ่มรับเอกสารแบบดิจิทัล\n• ประชาชนอัปโหลดเอกสารออนไลน์ได้ แทนการนำสำเนากระดาษมาที่สำนักงาน\n• อย่างไรก็ตาม เจ้าหน้าที่ยังต้องตรวจว่าเอกสารดิจิทัลแต่ละฉบับเป็นของจริงก่อนอนุมัติคำขอ\n• การเปลี่ยนแปลงนี้ประหยัดเวลาทั้งประชาชนและเจ้าหน้าที่ และลดการใช้กระดาษ',
+c:['ขั้นที่ 1 ประโยคแรกบอกหัวเรื่อง: หน่วยงานรับเอกสารดิจิทัล','ขั้นที่ 2 ประโยคกลางขยายรายละเอียด (อัปโหลดได้ ต้องตรวจความถูกต้อง)','ขั้นที่ 3 ประโยคสุดท้ายบอกประโยชน์ (ประหยัดเวลา ลดกระดาษ)','ขั้นที่ 4 ตัวเลือกที่ครอบคลุมทั้งหัวเรื่องและประโยชน์ = ตัวเลือกแรกในรายการ'],
+d:'ตอบ Government offices accepting digital documents and its benefits',e:['✓ ครอบคลุมทั้งเรื่อง','✗ บทความบอกว่าไม่ต้องใช้สำเนากระดาษแล้ว','✗ การตรวจเอกสารเป็นรายละเอียดย่อย ไม่ได้บอกว่าไม่ไว้ใจประชาชน','✗ ไม่ได้กล่าวถึง'],
+f:'Main idea = ประโยคแรก + ประโยคสรุป และต้องไม่แคบหรือกว้างเกินไป',g:'เลือกรายละเอียดย่อยที่สะดุดตา',h:'ตัวเลือก Main idea ที่ดีต้องครอบคลุม ไม่ใช่แค่ส่วนหนึ่ง'}},
+
+{id:'e113',s:'eng',t:'Reading: Detail',l:'eng-reading',lv:'B',q:'From the same passage:\n\n"In recent years, many government offices have started to accept documents in digital form. Citizens can now upload their documents online instead of bringing paper copies to the office. However, officers still have to check that each digital document is genuine before they approve a request. This change saves time for both citizens and officers, and it also reduces the amount of paper used."\n\nWhat must officers still do?',ch:['Check that digital documents are genuine','Make paper copies of every document','Visit citizens at home','Upload documents for citizens'],a:0,x:{
+a:'ถามรายละเอียด (Detail) ว่าเจ้าหน้าที่ยังต้องทำอะไร',
+b:'คำสำคัญในคำถาม: officers still have to → หาในบทความ\nประโยค: However, officers still have to check that each digital document is genuine ...',
+c:['ขั้นที่ 1 หาคำ "officers still" ในบทความ → ประโยคที่ 3','ขั้นที่ 2 อ่านต่อ: check that each digital document is genuine = ตรวจว่าเอกสารดิจิทัลเป็นของจริง','ขั้นที่ 3 genuine = แท้/ของจริง','ขั้นที่ 4 ตัวเลือกที่ตรง = Check that digital documents are genuine'],
+d:'ตอบ Check that digital documents are genuine',e:['✓ ตรงกับประโยคที่ 3','✗ บทความบอกว่าไม่ต้องใช้สำเนากระดาษแล้ว','✗ ไม่ได้กล่าวถึง','✗ ประชาชนเป็นผู้อัปโหลดเอง'],
+f:'Detail: เอาคำสำคัญในคำถามไปหา (scan) ในบทความ แล้วอ่านประโยคนั้นอย่างละเอียด',g:'ตอบจากความรู้ทั่วไปแทนบทความ',h:'genuine = real = authentic'}},
+
+{id:'e114',s:'eng',t:'Reading: Reference',l:'eng-reading',lv:'B',q:'From the same passage, "This change" in the last sentence refers to ___.',ch:['accepting documents in digital form','checking every document','building new offices','using more paper'],a:0,x:{
+a:'หาว่าคำอ้างอิง This change หมายถึงอะไรในบทความ',
+b:'ประโยคสุดท้าย: This change saves time for both citizens and officers ...\nThis change = "การเปลี่ยนแปลงนี้" ต้องย้อนไปหาการเปลี่ยนแปลงที่กล่าวก่อนหน้า',
+c:['ขั้นที่ 1 This ชี้กลับไปยังสิ่งที่พูดถึงก่อนหน้า','ขั้นที่ 2 การเปลี่ยนแปลงที่บทความเล่า = หน่วยงานเริ่มรับเอกสารดิจิทัล ประชาชนอัปโหลดแทนกระดาษ','ขั้นที่ 3 การตรวจเอกสารเป็น "ข้อจำกัด" (However) ไม่ใช่การเปลี่ยนแปลงที่ประหยัดเวลา','ขั้นที่ 4 จึงหมายถึง accepting documents in digital form'],
+d:'ตอบ accepting documents in digital form',e:['✓ คือการเปลี่ยนแปลงหลักของเรื่อง','✗ เป็นสิ่งที่ "ยังต้องทำ" ไม่ใช่การเปลี่ยนแปลง','✗ ไม่ได้กล่าวถึง','✗ ตรงข้าม บทความบอกว่าลดกระดาษ'],
+f:'Reference: this/that/it/they → ย้อนกลับไปหาคำนามหรือความคิดก่อนหน้าที่ใกล้และเข้าความหมาย',g:'เลือกสิ่งที่อยู่ใกล้ที่สุด (การตรวจเอกสาร) โดยไม่ตรวจความหมาย',h:'แทนคำตอบกลับเข้าไปในประโยคแล้วต้องอ่านได้ความ'}},
+
+{id:'e115',s:'eng',t:'Conversation',l:'eng-conv',lv:'C',q:'A: "Do you mind if I open the window?"\nB: "___ It\'s very hot in here."',ch:['No, not at all.','Yes, I do.','Yes, please don\'t.','No, you can\'t.'],a:0,x:{
+a:'Do you mind ...? แปลว่า "คุณรังเกียจไหม" การอนุญาตต้องตอบปฏิเสธ (No)',
+b:'A: คุณรังเกียจไหมถ้าฉันจะเปิดหน้าต่าง\nB: ___ ในนี้ร้อนมาก (B ต้องการให้เปิด)',
+c:['ขั้นที่ 1 Do you mind = คุณรังเกียจ/ขัดข้องไหม','ขั้นที่ 2 B บอกว่าร้อนมาก → B อยากให้เปิด → B ไม่รังเกียจ','ขั้นที่ 3 "ไม่รังเกียจ" ภาษาอังกฤษ = No, not at all.','ขั้นที่ 4 ตอบ Yes จะแปลว่า "รังเกียจ" ซึ่งขัดกับเหตุผล'],
+d:'ตอบ No, not at all.',e:['No, not at all. ✓ = ไม่รังเกียจเลย เชิญเปิดได้','Yes, I do. ✗ = รังเกียจ ขัดกับ "ร้อนมาก"','Yes, please don\'t. ✗ ห้ามเปิด ขัดกับเหตุผล','No, you can\'t. ✗ ขัดกันเอง (No แต่ไม่อนุญาต)'],
+f:'Do you mind ...? → อนุญาต = No, not at all. / Of course not. / Go ahead.',g:'ตอบ Yes เพราะคิดว่า Yes = อนุญาต',h:'mind = รังเกียจ จึงตอบกลับด้าน'}},
+
+{id:'e116',s:'eng',t:'Articles',l:'eng-article',lv:'A',q:'He wants to be ___ engineer.',ch:['an','a','the','—'],a:0,x:{
+a:'เลือก article หน้าอาชีพ ดูเสียงตัวแรกของคำถัดไป',
+b:'He wants to be ___ engineer. = เขาอยากเป็นวิศวกร\nengineer อ่านว่า "เอ็น-จิ-เนียร์" ขึ้นต้นด้วยเสียงสระ',
+c:['ขั้นที่ 1 อาชีพในรูปเอกพจน์ต้องมี a/an นำหน้า','ขั้นที่ 2 ดูเสียงแรกของ engineer: เสียงสระ (เอ็น)','ขั้นที่ 3 เสียงสระ → an','ขั้นที่ 4 แทนค่า: He wants to be an engineer. ✓'],
+d:'ตอบ an',e:['an ✓ หน้าเสียงสระ','a ✗ ใช้หน้าเสียงพยัญชนะ','the ✗ ใช้กับสิ่งที่รู้กันว่าเฉพาะเจาะจง','— ✗ อาชีพเอกพจน์ต้องมี a/an'],
+f:'a/an ดู "เสียง" ไม่ใช่ตัวอักษร: an hour, a university',g:'ลืมใส่ article หน้าอาชีพ',h:'be + a/an + อาชีพ'}},
+
+{id:'e117',s:'eng',t:'Question Tags',l:'eng-qtag',lv:'C',q:'Let\'s start the meeting now, ___?',ch:['shall we','will you','don\'t we','do we'],a:0,x:{
+a:'Question tag ของประโยคชักชวน Let\'s ... มีรูปเฉพาะ',
+b:'Let\'s start the meeting now, ___? = เรามาเริ่มประชุมกันเลยดีไหม\nLet\'s = Let us (ชวนกันทำ)',
+c:['ขั้นที่ 1 ประโยคขึ้นต้นด้วย Let\'s = ชักชวน','ขั้นที่ 2 Question tag ของ Let\'s ... ใช้ shall we? เสมอ','ขั้นที่ 3 แทนค่า: Let\'s start the meeting now, shall we? ✓'],
+d:'ตอบ shall we',e:['shall we ✓ รูปเฉพาะของ Let\'s','will you ✗ ใช้กับประโยคคำสั่ง เช่น Close the door, will you?','don\'t we ✗ ไม่มีกริยาช่วย do ในประโยค','do we ✗ ไม่ใช้กับ Let\'s'],
+f:'Let\'s ..., shall we? / คำสั่ง ..., will you? / I am ..., aren\'t I?',g:'ใช้หลักทั่วไป (กริยาช่วย + ประธาน) ซึ่งใช้ไม่ได้กับ Let\'s',h:'Let\'s → shall we'}},
+
+{id:'e118',s:'eng',t:'Present Continuous',l:'eng-precont',lv:'A',q:'Listen! Someone ___ at the door.',ch:['is knocking','knocks','knocked','knock'],a:0,x:{
+a:'Listen! บอกว่ากำลังเกิดขึ้นขณะพูด',
+b:'Listen! Someone ___ at the door. = ฟังสิ! มีใคร ___ ที่ประตู',
+c:['ขั้นที่ 1 Listen! / Look! = เหตุการณ์กำลังเกิดตอนนี้','ขั้นที่ 2 กำลังเกิด → Present Continuous: is/am/are + V-ing','ขั้นที่ 3 Someone เป็นเอกพจน์ → is','ขั้นที่ 4 แทนค่า: Someone is knocking at the door. = มีคนกำลังเคาะประตู ✓'],
+d:'ตอบ is knocking',e:['is knocking ✓ กำลังเกิดขึ้น','knocks ✗ Present Simple ใช้กับกิจวัตร','knocked ✗ อดีต','knock ✗ Someone เป็นเอกพจน์ และต้องเป็นรูปกำลังทำ'],
+f:'Look! / Listen! / now / right now / at the moment → is/am/are + V-ing',g:'ใช้ knock เพราะ someone ฟังเหมือนหลายคน',h:'someone/everyone = เอกพจน์'}},
+
+{id:'e119',s:'eng',t:'Future Tenses',l:'eng-future',lv:'B',q:'"I\'m sorry, I forgot to send the file." — "Don\'t worry, I ___ it for you now."',ch:['will send','am sending','sent','have sent'],a:0,x:{
+a:'ตัดสินใจทำทันทีขณะพูด (ไม่ได้วางแผนมาก่อน) ใช้ will',
+b:'A: ขอโทษ ฉันลืมส่งไฟล์\nB: ไม่ต้องห่วง ฉัน ___ ให้เดี๋ยวนี้',
+c:['ขั้นที่ 1 B เพิ่งรู้ปัญหาและตัดสินใจช่วยทันที','ขั้นที่ 2 การตัดสินใจ/เสนอช่วยขณะพูด → will + V1','ขั้นที่ 3 แทนค่า: I will send it for you now. ✓'],
+d:'ตอบ will send',e:['will send ✓ ตัดสินใจขณะพูด / เสนอความช่วยเหลือ','am sending ✗ ใช้กับสิ่งที่จัดเตรียมไว้แล้ว','sent ✗ อดีต ขัดกับ now','have sent ✗ บอกว่าส่งเสร็จแล้ว ขัดกับบริบท'],
+f:'will = ตัดสินใจทันที/สัญญา/เสนอ · be going to = ตั้งใจไว้ก่อน/มีหลักฐาน',g:'เห็น now แล้วเลือก am sending',h:'เสนอช่วยทันที → I\'ll ...'}},
+
+{id:'e120',s:'eng',t:'Past Perfect',l:'eng-pastcont',lv:'C',q:'She ___ the report before the meeting started.',ch:['had finished','has finished','finishes','was finish'],a:0,x:{
+a:'มีสองเหตุการณ์ในอดีต เหตุการณ์ที่เกิดก่อนใช้ Past Perfect',
+b:'She ___ the report before the meeting started. = เธอ ___ รายงานก่อนที่การประชุมจะเริ่ม\nstarted = V2 (อดีต)',
+c:['ขั้นที่ 1 เหตุการณ์ A: ทำรายงานเสร็จ / เหตุการณ์ B: การประชุมเริ่ม (started = อดีต)','ขั้นที่ 2 คำว่า before บอกว่า A เกิดก่อน B','ขั้นที่ 3 เหตุการณ์ที่เกิดก่อนในอดีต → had + V3','ขั้นที่ 4 แทนค่า: She had finished the report before the meeting started. ✓'],
+d:'ตอบ had finished',e:['had finished ✓ เกิดก่อนอีกเหตุการณ์ในอดีต','has finished ✗ Present Perfect ไม่เข้ากับอดีต started','finishes ✗ ปัจจุบัน','was finish ✗ ผิดรูป'],
+f:'อดีต 2 เหตุการณ์: เกิดก่อน = had V3 / เกิดทีหลัง = V2',g:'ใช้ has finished เพราะแปลว่า "เสร็จแล้ว"',h:'had + V3 + before + S + V2'}},
+
+/* ---------- กฎหมาย / ข้าราชการที่ดี ---------- */
+{id:'l58',s:'law',t:'รัฐธรรมนูญ',l:'law-const',lv:'A',q:'ตามรัฐธรรมนูญแห่งราชอาณาจักรไทย พ.ศ. 2560 มาตรา 1 ประเทศไทยมีลักษณะอย่างไร',ch:['เป็นราชอาณาจักรอันหนึ่งอันเดียว จะแบ่งแยกมิได้','เป็นสหพันธรัฐ แบ่งเป็นรัฐอิสระ','เป็นสาธารณรัฐ มีประธานาธิบดีเป็นประมุข','เป็นราชอาณาจักรที่แบ่งแยกได้ตามมติรัฐสภา'],a:0,ref:['รัฐธรรมนูญ พ.ศ. 2560','มาตรา 1','ok'],x:{
+a:'ถามหลักมาตรา 1 ว่าด้วยรูปของรัฐ',
+b:'สถานการณ์: คำถามความรู้ตัวบท\nกฎหมาย: รัฐธรรมนูญ พ.ศ. 2560 มาตรา 1',
+c:['PRINCIPLE: มาตรา 1 "ประเทศไทยเป็นราชอาณาจักรอันหนึ่งอันเดียว จะแบ่งแยกมิได้"','ANALYSIS ขั้นที่ 1: รูปของรัฐ = ราชอาณาจักร (มีพระมหากษัตริย์)','ANALYSIS ขั้นที่ 2: อันหนึ่งอันเดียว = รัฐเดี่ยว ไม่ใช่สหพันธรัฐ','ANALYSIS ขั้นที่ 3: จะแบ่งแยกมิได้ = ไม่มีองค์กรใดแบ่งแยกดินแดนได้'],
+d:'ตอบ เป็นราชอาณาจักรอันหนึ่งอันเดียว จะแบ่งแยกมิได้',e:['✓ ตรงถ้อยคำมาตรา 1','✗ ไทยเป็นรัฐเดี่ยว ไม่ใช่สหพันธรัฐ','✗ ไทยมีพระมหากษัตริย์เป็นประมุข','✗ มาตรา 1 บัญญัติว่า "แบ่งแยกมิได้"'],
+f:'ม.1 รูปของรัฐ (ราชอาณาจักร แบ่งแยกมิได้) · ม.2 รูปการปกครอง · ม.3 อำนาจอธิปไตย',g:'สับสนมาตรา 1 กับมาตรา 2',h:'มาตรา 1: ราชอาณาจักรอันหนึ่งอันเดียว จะแบ่งแยกมิได้'}},
+
+{id:'l59',s:'law',t:'รัฐธรรมนูญ',l:'law-const',lv:'A',q:'ตามรัฐธรรมนูญ พ.ศ. 2560 มาตรา 2 ประเทศไทยมีการปกครองระบอบใด',ch:['ระบอบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข','ระบอบสมบูรณาญาสิทธิราชย์','ระบอบประธานาธิบดี','ระบอบสังคมนิยม'],a:0,ref:['รัฐธรรมนูญ พ.ศ. 2560','มาตรา 2','ok'],x:{
+a:'ถามรูปแบบการปกครองตามมาตรา 2',
+b:'สถานการณ์: คำถามความรู้ตัวบท\nกฎหมาย: รัฐธรรมนูญ พ.ศ. 2560 มาตรา 2',
+c:['PRINCIPLE: มาตรา 2 "ประเทศไทยมีการปกครองระบอบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข"','ANALYSIS ขั้นที่ 1: ประชาธิปไตย = อำนาจเป็นของประชาชน','ANALYSIS ขั้นที่ 2: มีพระมหากษัตริย์เป็นประมุขของรัฐ','ANALYSIS ขั้นที่ 3: ตัวเลือกที่ตรงถ้อยคำครบทั้งสองส่วนคือตัวเลือกแรก'],
+d:'ตอบ ระบอบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข',e:['✓ ตรงถ้อยคำมาตรา 2','✗ พระมหากษัตริย์ทรงใช้อำนาจผ่านรัฐสภา ครม. ศาล ไม่ใช่สมบูรณาญาสิทธิราชย์','✗ ไทยไม่มีประธานาธิบดี','✗ ไม่ตรงตัวบท'],
+f:'ม.1 รูปของรัฐ · ม.2 รูปการปกครอง · ม.3 อำนาจอธิปไตยเป็นของปวงชน',g:'เลือกจากความคุ้นคำโดยไม่ดูถ้อยคำครบ',h:'มาตรา 2: ประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข'}},
+
+{id:'l60',s:'law',t:'รัฐธรรมนูญ',l:'law-const',lv:'B',q:'ตามรัฐธรรมนูญ พ.ศ. 2560 คณะรัฐมนตรีประกอบด้วยนายกรัฐมนตรี 1 คน และรัฐมนตรีอื่นอีกไม่เกินกี่คน',ch:['35 คน','25 คน','36 คน','50 คน'],a:0,ref:['รัฐธรรมนูญ พ.ศ. 2560','มาตรา 158 วรรคหนึ่ง','ok'],x:{
+a:'ถามจำนวนรัฐมนตรีอื่นสูงสุดในคณะรัฐมนตรี',
+b:'สถานการณ์: คำถามตัวเลขในตัวบท\nกฎหมาย: รัฐธรรมนูญ พ.ศ. 2560 มาตรา 158',
+c:['PRINCIPLE: มาตรา 158 พระมหากษัตริย์ทรงแต่งตั้งนายกรัฐมนตรี 1 คน และรัฐมนตรีอื่นอีกไม่เกิน 35 คน ประกอบเป็นคณะรัฐมนตรี','ANALYSIS ขั้นที่ 1: โจทย์ถาม "รัฐมนตรีอื่น" ไม่รวมนายกฯ','ANALYSIS ขั้นที่ 2: รัฐมนตรีอื่น ไม่เกิน 35 คน','ANALYSIS ขั้นที่ 3: ถ้ารวมนายกฯ ทั้งคณะไม่เกิน 36 คน (ตัวลวง)'],
+d:'ตอบ 35 คน',e:['35 คน ✓ รัฐมนตรีอื่นไม่เกิน 35','25 คน ✗ ไม่ตรงตัวบท','36 คน ✗ เป็นจำนวนรวมนายกรัฐมนตรีแล้ว แต่โจทย์ถามเฉพาะรัฐมนตรีอื่น','50 คน ✗ ไม่ตรงตัวบท'],
+f:'ครม. = นายกฯ 1 + รัฐมนตรีอื่น ≤ 35 (รวม ≤ 36)',g:'ตอบ 36 เพราะนับรวมนายกฯ',h:'มาตรา 158: นายกฯ 1 + รัฐมนตรีอื่นไม่เกิน 35'}},
+
+{id:'l61',s:'law',t:'รัฐธรรมนูญ',l:'law-const',lv:'B',q:'ตามรัฐธรรมนูญ พ.ศ. 2560 วุฒิสภาประกอบด้วยสมาชิกจำนวนกี่คน',ch:['200 คน','250 คน','150 คน','500 คน'],a:0,ref:['รัฐธรรมนูญ พ.ศ. 2560','มาตรา 107','ok'],x:{
+a:'ถามจำนวนสมาชิกวุฒิสภาตามบทหลักของรัฐธรรมนูญ',
+b:'สถานการณ์: คำถามตัวเลขในตัวบท\nกฎหมาย: รัฐธรรมนูญ พ.ศ. 2560 มาตรา 107',
+c:['PRINCIPLE: มาตรา 107 วุฒิสภาประกอบด้วยสมาชิกจำนวน 200 คน ซึ่งมาจากการเลือกกันเองของบุคคลกลุ่มต่าง ๆ','ANALYSIS ขั้นที่ 1: 250 คน เป็นจำนวนตามบทเฉพาะกาลช่วงแรก (ส.ว. ชุดแต่งตั้ง) ไม่ใช่บทหลัก','ANALYSIS ขั้นที่ 2: 500 คน เป็นจำนวน ส.ส.','ANALYSIS ขั้นที่ 3: บทหลักของวุฒิสภา = 200 คน'],
+d:'ตอบ 200 คน',e:['200 คน ✓ ตามมาตรา 107','250 คน ✗ เป็นจำนวนตามบทเฉพาะกาลช่วงแรก','150 คน ✗ ไม่ตรงตัวบท','500 คน ✗ เป็นจำนวน ส.ส.'],
+f:'ส.ส. 500 (เขต 400 + บัญชีรายชื่อ 100) · ส.ว. 200 (บทหลัก) · ส.ว. 250 (บทเฉพาะกาลชุดแรก)',g:'ตอบ 250 เพราะจำจาก ส.ว. ชุดแรก',h:'มาตรา 107: วุฒิสภา 200 คน'}},
+
+{id:'l62',s:'law',t:'ระเบียบข้าราชการพลเรือน',l:'law-civil',lv:'A',q:'ตาม พ.ร.บ. ระเบียบข้าราชการพลเรือน พ.ศ. 2551 ข้าราชการพลเรือนมีกี่ประเภท อะไรบ้าง',ch:['2 ประเภท: ข้าราชการพลเรือนสามัญ และข้าราชการพลเรือนในพระองค์','2 ประเภท: ข้าราชการประจำ และข้าราชการการเมือง','3 ประเภท: บริหาร วิชาการ ทั่วไป','4 ประเภท: บริหาร อำนวยการ วิชาการ ทั่วไป'],a:0,ref:['พ.ร.บ. ระเบียบข้าราชการพลเรือน พ.ศ. 2551','เข้าใจว่าเป็นมาตรา 33 — ควรเปิดตัวบทยืนยันเลขมาตรา','check'],x:{
+a:'แยก "ประเภทข้าราชการพลเรือน" ออกจาก "ประเภทตำแหน่ง"',
+b:'สถานการณ์: คำถามความรู้ตัวบท\nกฎหมาย: พ.ร.บ. ระเบียบข้าราชการพลเรือน พ.ศ. 2551',
+c:['PRINCIPLE: ข้าราชการพลเรือนมี 2 ประเภท คือ ข้าราชการพลเรือนสามัญ และข้าราชการพลเรือนในพระองค์','ANALYSIS ขั้นที่ 1: โจทย์ถาม "ประเภทข้าราชการ" ไม่ใช่ "ประเภทตำแหน่ง"','ANALYSIS ขั้นที่ 2: บริหาร อำนวยการ วิชาการ ทั่วไป = 4 ประเภทตำแหน่งของข้าราชการพลเรือนสามัญ (มาตรา 45)','ANALYSIS ขั้นที่ 3: ข้าราชการการเมืองไม่ได้อยู่ใน พ.ร.บ. นี้'],
+d:'ตอบ 2 ประเภท: ข้าราชการพลเรือนสามัญ และข้าราชการพลเรือนในพระองค์',e:['✓','✗ ข้าราชการการเมืองอยู่นอก พ.ร.บ. ระเบียบข้าราชการพลเรือน','✗ ไม่ใช่การแบ่งในกฎหมายนี้ และขาดประเภทอำนวยการ','✗ เป็น "ประเภทตำแหน่ง" ไม่ใช่ "ประเภทข้าราชการ"'],
+f:'ประเภทข้าราชการ 2 (สามัญ / ในพระองค์) ≠ ประเภทตำแหน่ง 4 (บริหาร อำนวยการ วิชาการ ทั่วไป)',g:'ตอบ 4 ประเภทตำแหน่ง เพราะคุ้นกว่า',h:'ข้าราชการพลเรือน 2 ประเภท: สามัญ + ในพระองค์'}},
+
+{id:'l63',s:'law',t:'ระเบียบข้าราชการพลเรือน',l:'law-civil',lv:'B',q:'ตำแหน่งประเภททั่วไปตาม พ.ร.บ. ระเบียบข้าราชการพลเรือน พ.ศ. 2551 มีระดับใดบ้าง',ch:['ปฏิบัติงาน ชำนาญงาน อาวุโส ทักษะพิเศษ','ปฏิบัติการ ชำนาญการ ชำนาญการพิเศษ เชี่ยวชาญ ทรงคุณวุฒิ','ต้น สูง','ปฏิบัติงาน ปฏิบัติการ ชำนาญการ'],a:0,ref:['พ.ร.บ. ระเบียบข้าราชการพลเรือน พ.ศ. 2551','มาตรา 46','ok'],x:{
+a:'จับคู่ประเภทตำแหน่งกับระดับให้ถูก',
+b:'สถานการณ์: คำถามความรู้ตัวบท\nกฎหมาย: พ.ร.บ. ระเบียบข้าราชการพลเรือน พ.ศ. 2551 มาตรา 46',
+c:['PRINCIPLE: มาตรา 46 กำหนดระดับตำแหน่งแต่ละประเภท','ANALYSIS ขั้นที่ 1: ทั่วไป = ปฏิบัติงาน ชำนาญงาน อาวุโส ทักษะพิเศษ (4 ระดับ ลงท้าย "งาน")','ANALYSIS ขั้นที่ 2: วิชาการ = ปฏิบัติการ ชำนาญการ ชำนาญการพิเศษ เชี่ยวชาญ ทรงคุณวุฒิ (ลงท้าย "การ")','ANALYSIS ขั้นที่ 3: บริหารและอำนวยการ = ต้น สูง'],
+d:'ตอบ ปฏิบัติงาน ชำนาญงาน อาวุโส ทักษะพิเศษ',e:['✓ ระดับของประเภททั่วไป','✗ เป็นระดับของประเภทวิชาการ','✗ เป็นระดับของประเภทบริหาร/อำนวยการ','✗ ปนระดับของสองประเภท'],
+f:'ทั่วไป "...งาน" · วิชาการ "...การ" · บริหาร/อำนวยการ "ต้น-สูง"',g:'สับสน ปฏิบัติงาน (ทั่วไป) กับ ปฏิบัติการ (วิชาการ)',h:'ทั่วไป 4 ระดับ: ปฏิบัติงาน → ชำนาญงาน → อาวุโส → ทักษะพิเศษ'}},
+
+{id:'l64',s:'law',t:'ระเบียบข้าราชการพลเรือน',l:'law-civil',lv:'A',q:'ตำแหน่งประเภทบริหารตาม พ.ร.บ. ระเบียบข้าราชการพลเรือน พ.ศ. 2551 มีระดับใดบ้าง',ch:['ระดับต้น และระดับสูง','ระดับต้น ระดับกลาง และระดับสูง','ระดับชำนาญการ และระดับเชี่ยวชาญ','ระดับอาวุโส และระดับทักษะพิเศษ'],a:0,ref:['พ.ร.บ. ระเบียบข้าราชการพลเรือน พ.ศ. 2551','มาตรา 46','ok'],x:{
+a:'ถามระดับของตำแหน่งประเภทบริหาร',
+b:'สถานการณ์: คำถามความรู้ตัวบท\nกฎหมาย: มาตรา 46',
+c:['PRINCIPLE: มาตรา 46 ตำแหน่งประเภทบริหาร มีระดับต้น และระดับสูง','ANALYSIS ขั้นที่ 1: บริหาร มี 2 ระดับ (ไม่มีระดับกลาง)','ANALYSIS ขั้นที่ 2: ชำนาญการ/เชี่ยวชาญ เป็นของวิชาการ','ANALYSIS ขั้นที่ 3: อาวุโส/ทักษะพิเศษ เป็นของทั่วไป'],
+d:'ตอบ ระดับต้น และระดับสูง',e:['✓','✗ ไม่มี "ระดับกลาง"','✗ เป็นระดับของประเภทวิชาการ','✗ เป็นระดับของประเภททั่วไป'],
+f:'บริหาร = ต้น/สูง · อำนวยการ = ต้น/สูง (เหมือนกัน)',g:'เติม "ระดับกลาง" เพราะคิดว่าต้องมี 3 ขั้น',h:'บริหารและอำนวยการ: ต้น + สูง'}},
+
+{id:'l65',s:'law',t:'วิธีปฏิบัติราชการทางปกครอง',l:'law-proc',lv:'B',q:'ตาม พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539 คำสั่งทางปกครองมีผลใช้ยันต่อบุคคลตั้งแต่เมื่อใด (โดยหลัก)',ch:['ตั้งแต่ขณะที่ผู้นั้นได้รับแจ้งเป็นต้นไป','ตั้งแต่วันที่เจ้าหน้าที่ลงนามในคำสั่ง','ตั้งแต่วันที่ประกาศในราชกิจจานุเบกษา','ตั้งแต่พ้นระยะเวลาอุทธรณ์ 15 วัน'],a:0,ref:['พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539','มาตรา 42 วรรคหนึ่ง','ok'],x:{
+a:'ถามจุดเริ่มมีผลของคำสั่งทางปกครอง',
+b:'สถานการณ์: คำถามหลักกฎหมาย\nกฎหมาย: พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539 มาตรา 42',
+c:['PRINCIPLE: มาตรา 42 คำสั่งทางปกครองให้มีผลใช้ยันต่อบุคคลตั้งแต่ขณะที่ผู้นั้นได้รับแจ้งเป็นต้นไป','ANALYSIS ขั้นที่ 1: หลักคือ "รับแจ้ง" เพราะคนต้องรู้ก่อนจึงจะผูกพัน','ANALYSIS ขั้นที่ 2: วันลงนามเป็นแค่วันทำคำสั่ง ผู้รับยังไม่รู้','ANALYSIS ขั้นที่ 3: การอุทธรณ์โดยหลักไม่ทำให้คำสั่งหยุดมีผล (ทุเลาการบังคับเป็นอีกเรื่อง)'],
+d:'ตอบ ตั้งแต่ขณะที่ผู้นั้นได้รับแจ้งเป็นต้นไป',e:['✓ ตรงมาตรา 42','✗ วันลงนามผู้รับยังไม่รู้','✗ ไม่ใช่หลักของคำสั่งทางปกครองเฉพาะราย','✗ ไม่ต้องรอพ้นระยะอุทธรณ์'],
+f:'คำสั่งทางปกครองมีผล = เมื่อรับแจ้ง · อุทธรณ์ภายใน 15 วัน · พิจารณาอุทธรณ์ 30 วัน',g:'เลือกวันลงนามเพราะคิดว่าเป็นวันออกคำสั่ง',h:'มาตรา 42: มีผลเมื่อผู้นั้นได้รับแจ้ง'}},
+
+{id:'l66',s:'law',t:'วิธีปฏิบัติราชการทางปกครอง',l:'law-proc',lv:'C',q:'คู่กรณีจะยื่นคำขอให้เจ้าหน้าที่พิจารณาคำสั่งทางปกครองที่พ้นกำหนดอุทธรณ์แล้วใหม่ ต้องยื่นภายในกี่วันนับแต่ผู้นั้นได้รู้ถึงเหตุซึ่งอาจขอให้พิจารณาใหม่ได้',ch:['90 วัน','15 วัน','30 วัน','1 ปี'],a:0,ref:['พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539','มาตรา 54 วรรคท้าย','ok'],x:{
+a:'แยก "การขอให้พิจารณาใหม่" ออกจาก "การอุทธรณ์"',
+b:'สถานการณ์: คำสั่งพ้นกำหนดอุทธรณ์แล้ว แต่มีเหตุใหม่ เช่น พบพยานหลักฐานใหม่\nกฎหมาย: มาตรา 54',
+c:['PRINCIPLE: มาตรา 54 คู่กรณีอาจขอให้พิจารณาใหม่ได้เมื่อมีเหตุตามที่กำหนด และต้องยื่นภายใน 90 วันนับแต่ผู้นั้นได้รู้ถึงเหตุซึ่งอาจขอให้พิจารณาใหม่ได้','ANALYSIS ขั้นที่ 1: โจทย์บอกพ้นกำหนดอุทธรณ์แล้ว → ไม่ใช่เรื่อง 15 วัน','ANALYSIS ขั้นที่ 2: เรื่องนี้คือการขอให้พิจารณาใหม่ → 90 วัน','ANALYSIS ขั้นที่ 3: นับจากวันที่ "รู้ถึงเหตุ" ไม่ใช่วันออกคำสั่ง'],
+d:'ตอบ 90 วัน',e:['90 วัน ✓ ตามมาตรา 54','15 วัน ✗ เป็นกำหนดยื่นอุทธรณ์ (มาตรา 44)','30 วัน ✗ เป็นกำหนดที่เจ้าหน้าที่พิจารณาอุทธรณ์ (มาตรา 45)','1 ปี ✗ ไม่ตรงตัวบทเรื่องนี้'],
+f:'15 (ยื่นอุทธรณ์) · 30 (พิจารณาอุทธรณ์) · 90 (ขอให้พิจารณาใหม่)',g:'ตอบ 15 วันเพราะคุ้นกับการอุทธรณ์',h:'มาตรา 54: ขอให้พิจารณาใหม่ภายใน 90 วันนับแต่รู้เหตุ'}},
+
+{id:'l67',s:'law',t:'วิธีปฏิบัติราชการทางปกครอง',l:'law-proc',lv:'C',q:'เจ้าหน้าที่ส่งหนังสือแจ้งคำสั่งทางปกครองทางไปรษณีย์ตอบรับให้ผู้รับในประเทศ โดยหลักให้ถือว่าผู้นั้นได้รับแจ้งเมื่อใด',ch:['เมื่อครบกำหนด 7 วันนับแต่วันส่ง','ทันทีในวันที่ส่ง','เมื่อครบกำหนด 15 วันนับแต่วันส่ง','เมื่อครบกำหนด 30 วันนับแต่วันส่ง'],a:0,ref:['พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539','บทบัญญัติว่าด้วยการแจ้งทางไปรษณีย์ตอบรับ (เข้าใจว่าเป็นมาตรา 71 — ควรเปิดตัวบทยืนยันเลขมาตรา)','check'],x:{
+a:'ถามข้อสันนิษฐานวันได้รับแจ้งเมื่อส่งทางไปรษณีย์ตอบรับ',
+b:'สถานการณ์: แจ้งคำสั่งทางไปรษณีย์ตอบรับ ผู้รับอยู่ในประเทศ',
+c:['PRINCIPLE: การแจ้งโดยไปรษณีย์ตอบรับ ให้ถือว่าได้รับเมื่อครบกำหนด 7 วันนับแต่วันส่ง (กรณีภายในประเทศ) เว้นแต่จะพิสูจน์ได้ว่าไม่ได้รับหรือได้รับก่อน/หลังนั้น','ANALYSIS ขั้นที่ 1: ไปรษณีย์ต้องใช้เวลาส่ง จึงไม่ถือว่าได้รับในวันส่ง','ANALYSIS ขั้นที่ 2: กฎหมายกำหนดข้อสันนิษฐาน 7 วัน','ANALYSIS ขั้นที่ 3: ผลสำคัญ: ระยะอุทธรณ์ 15 วันเริ่มนับหลังจากได้รับแจ้ง'],
+d:'ตอบ เมื่อครบกำหนด 7 วันนับแต่วันส่ง',e:['✓ ข้อสันนิษฐานตามกฎหมาย','✗ ผู้รับยังไม่ได้รับจริงในวันส่ง','✗ 15 วันเป็นกำหนดยื่นอุทธรณ์','✗ ไม่ตรงตัวบท'],
+f:'ไปรษณีย์ตอบรับในประเทศ = ถือว่าได้รับเมื่อครบ 7 วัน',g:'สับสนกับ 15 วันของการอุทธรณ์',h:'แจ้งทางไปรษณีย์ตอบรับ → +7 วัน (ควรเปิดตัวบทยืนยันเลขมาตรา)'}},
+
+{id:'l68',s:'law',t:'ความรับผิดทางละเมิด',l:'law-tort',lv:'B',q:'เจ้าหน้าที่ซึ่ง "ไม่ได้สังกัดหน่วยงานของรัฐแห่งใด" กระทำละเมิดในการปฏิบัติหน้าที่ ตาม พ.ร.บ. ความรับผิดทางละเมิดของเจ้าหน้าที่ พ.ศ. 2539 ให้ถือว่าหน่วยงานใดเป็นผู้ต้องรับผิด',ch:['กระทรวงการคลัง','สำนักนายกรัฐมนตรี','กระทรวงมหาดไทย','เจ้าหน้าที่ผู้นั้นรับผิดเองเป็นการส่วนตัว'],a:0,ref:['พ.ร.บ. ความรับผิดทางละเมิดของเจ้าหน้าที่ พ.ศ. 2539','มาตรา 5 วรรคสอง','ok'],x:{
+a:'ถามกรณีพิเศษเมื่อเจ้าหน้าที่ไม่มีหน่วยงานต้นสังกัด',
+b:'สถานการณ์: ละเมิดในหน้าที่ แต่เจ้าหน้าที่ไม่ได้สังกัดหน่วยงานใด\nกฎหมาย: มาตรา 5',
+c:['PRINCIPLE: มาตรา 5 วรรคหนึ่ง หน่วยงานของรัฐต้องรับผิดต่อผู้เสียหายในผลละเมิดที่เจ้าหน้าที่ของตนได้กระทำในการปฏิบัติหน้าที่','PRINCIPLE: มาตรา 5 วรรคสอง ถ้าเจ้าหน้าที่ไม่ได้สังกัดหน่วยงานใด ให้ถือว่ากระทรวงการคลังเป็นหน่วยงานที่ต้องรับผิด','ANALYSIS ขั้นที่ 1: เป็นการปฏิบัติหน้าที่ → เจ้าหน้าที่ไม่ถูกฟ้องโดยตรง','ANALYSIS ขั้นที่ 2: ไม่มีต้นสังกัด → กระทรวงการคลัง'],
+d:'ตอบ กระทรวงการคลัง',e:['✓ ตามมาตรา 5 วรรคสอง','✗ ไม่ตรงตัวบท','✗ ไม่ตรงตัวบท','✗ ละเมิดในหน้าที่ ผู้เสียหายฟ้องเจ้าหน้าที่โดยตรงไม่ได้'],
+f:'ไม่มีต้นสังกัด → กระทรวงการคลังรับผิดแทน',g:'คิดว่าเจ้าหน้าที่ต้องรับผิดเองเพราะไม่มีหน่วยงาน',h:'มาตรา 5 วรรคสอง: กระทรวงการคลัง'}},
+
+{id:'l69',s:'law',t:'ความรับผิดทางละเมิด',l:'law-tort',lv:'C',q:'หน่วยงานของรัฐชดใช้ค่าสินไหมทดแทนแก่ผู้เสียหายแล้ว และจะใช้สิทธิเรียกให้เจ้าหน้าที่ผู้กระทำละเมิดโดยประมาทเลินเล่ออย่างร้ายแรงชดใช้ (ไล่เบี้ย) สิทธินี้มีอายุความเท่าใด',ch:['1 ปีนับแต่วันที่หน่วยงานได้ใช้ค่าสินไหมทดแทนแก่ผู้เสียหาย','2 ปีนับแต่วันที่รู้ถึงการละเมิด','10 ปีนับแต่วันทำละเมิด','90 วันนับแต่วันที่ศาลมีคำพิพากษา'],a:0,ref:['พ.ร.บ. ความรับผิดทางละเมิดของเจ้าหน้าที่ พ.ศ. 2539','บทบัญญัติว่าด้วยอายุความไล่เบี้ย (เข้าใจว่าเป็นมาตรา 9 — ควรเปิดตัวบทยืนยันเลขมาตรา)','check'],x:{
+a:'ถามอายุความของสิทธิไล่เบี้ยที่หน่วยงานมีต่อเจ้าหน้าที่',
+b:'สถานการณ์: หน่วยงานจ่ายผู้เสียหายแล้ว → ไล่เบี้ยเจ้าหน้าที่ (ทำได้เมื่อจงใจหรือประมาทเลินเล่ออย่างร้ายแรง ตามมาตรา 8)',
+c:['PRINCIPLE: สิทธิเรียกร้องให้เจ้าหน้าที่ชดใช้ในกรณีไล่เบี้ย มีกำหนดอายุความ 1 ปีนับแต่วันที่หน่วยงานของรัฐได้ใช้ค่าสินไหมทดแทนนั้นแก่ผู้เสียหาย','ANALYSIS ขั้นที่ 1: จุดเริ่มนับ = วันที่หน่วยงาน "จ่ายเงิน" ให้ผู้เสียหาย','ANALYSIS ขั้นที่ 2: ระยะเวลา = 1 ปี','ANALYSIS ขั้นที่ 3: ตัวเลือก 2 ปี เป็นอายุความอีกกรณี (หน่วยงานเรียกให้เจ้าหน้าที่ชดใช้กรณีทำละเมิดต่อหน่วยงานเอง) จึงเป็นตัวลวง'],
+d:'ตอบ 1 ปีนับแต่วันที่หน่วยงานได้ใช้ค่าสินไหมทดแทนแก่ผู้เสียหาย',e:['✓','✗ เป็นอายุความอีกกรณี ไม่ใช่การไล่เบี้ย','✗ ไม่ตรงตัวบท','✗ ไม่ตรงตัวบท'],
+f:'ไล่เบี้ย: 1 ปี นับแต่วันหน่วยงานจ่ายผู้เสียหาย',g:'ใช้ 10 ปีจากอายุความทั่วไปทางแพ่ง',h:'อายุความไล่เบี้ย 1 ปี (ควรเปิดตัวบทยืนยันเลขมาตรา)'}},
+
+{id:'l70',s:'law',t:'ระเบียบบริหารราชการแผ่นดิน',l:'law-admin',lv:'B',q:'ตาม พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 ผู้ใดเป็นหัวหน้าปกครองบังคับบัญชาข้าราชการในอำเภอ และรับผิดชอบงานบริหารราชการของอำเภอ',ch:['นายอำเภอ','ผู้ว่าราชการจังหวัด','ปลัดอำเภอ','นายกองค์การบริหารส่วนตำบล'],a:0,ref:['พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534','บทบัญญัติว่าด้วยอำเภอ (เข้าใจว่าเป็นมาตรา 62 — ควรเปิดตัวบทยืนยันเลขมาตรา)','check'],x:{
+a:'ถามผู้บังคับบัญชาสูงสุดในระดับอำเภอ',
+b:'สถานการณ์: ราชการส่วนภูมิภาค ระดับอำเภอ',
+c:['PRINCIPLE: ในอำเภอหนึ่งมีนายอำเภอคนหนึ่งเป็นหัวหน้าปกครองบังคับบัญชาข้าราชการในอำเภอ และรับผิดชอบงานบริหารราชการของอำเภอ','ANALYSIS ขั้นที่ 1: ระดับจังหวัด = ผู้ว่าราชการจังหวัด','ANALYSIS ขั้นที่ 2: ระดับอำเภอ = นายอำเภอ','ANALYSIS ขั้นที่ 3: ปลัดอำเภอเป็นผู้ช่วย ไม่ใช่หัวหน้า / นายก อบต. เป็นราชการส่วนท้องถิ่น'],
+d:'ตอบ นายอำเภอ',e:['✓','✗ เป็นหัวหน้าระดับจังหวัด','✗ เป็นผู้ช่วยนายอำเภอ','✗ เป็นราชการส่วนท้องถิ่น ไม่ใช่ส่วนภูมิภาค'],
+f:'จังหวัด → ผู้ว่าฯ · อำเภอ → นายอำเภอ · อปท. → ผู้บริหารท้องถิ่น',g:'สับสนนายอำเภอกับปลัดอำเภอ',h:'หัวหน้าราชการระดับอำเภอ = นายอำเภอ'}},
+
+{id:'l71',s:'law',t:'มาตรฐานทางจริยธรรม',l:'law-ethics',lv:'C',q:'ผู้รับบริการนำกระเช้าผลไม้ราคาประมาณ 500 บาทมามอบให้เจ้าหน้าที่ "หลังจาก" เรื่องที่ขอได้รับอนุมัติตามขั้นตอนปกติไปแล้ว ในเทศกาลปีใหม่ และไม่มีเรื่องค้างพิจารณากับเจ้าหน้าที่อีก ข้อใดเหมาะสมที่สุด',ch:['รับได้ตามประเพณีนิยม เพราะมูลค่าไม่เกินเกณฑ์ที่ ป.ป.ช. กำหนด และไม่มีเรื่องค้างพิจารณา แต่ควรระวังไม่ให้กระทบความเป็นกลาง','ต้องปฏิเสธทุกกรณี เพราะห้ามรับของขวัญทุกชนิด','รับได้ และควรเร่งงานของผู้นี้ในครั้งต่อไปเป็นการตอบแทน','รับได้ทุกมูลค่า เพราะเรื่องอนุมัติไปแล้ว'],a:0,ref:['หลักเกณฑ์การรับทรัพย์สินหรือประโยชน์อื่นใดโดยธรรมจรรยาตามประกาศ ป.ป.ช.','เข้าใจว่ามูลค่าไม่เกิน 3,000 บาทต่อคนต่อโอกาส — ควรเปิดประกาศ ป.ป.ช. ฉบับปัจจุบันยืนยัน','check'],x:{
+a:'วิเคราะห์การรับของขวัญตามประเพณี: ดูมูลค่า โอกาส และผลต่อความเป็นกลาง',
+b:'INPUT: มูลค่าประมาณ 500 บาท · เทศกาลปีใหม่ · เรื่องอนุมัติตามขั้นตอนปกติแล้ว · ไม่มีเรื่องค้าง\nหลัก: การรับโดยธรรมจรรยาตามประเพณีทำได้ภายในมูลค่าที่ ป.ป.ช. กำหนด และต้องไม่มีผลต่อการปฏิบัติหน้าที่',
+c:['PRINCIPLE: เจ้าหน้าที่ของรัฐรับทรัพย์สินโดยธรรมจรรยาได้ในโอกาสตามประเพณี ภายในมูลค่าที่ ป.ป.ช. กำหนด (เข้าใจว่าไม่เกิน 3,000 บาทต่อคนต่อโอกาส)','ANALYSIS ขั้นที่ 1: โอกาส = ปีใหม่ เป็นเทศกาลตามประเพณี','ANALYSIS ขั้นที่ 2: มูลค่า 500 บาท อยู่ในเกณฑ์','ANALYSIS ขั้นที่ 3: ไม่มีเรื่องค้างพิจารณา จึงไม่ใช่การให้เพื่อจูงใจ','ANALYSIS ขั้นที่ 4: แต่ห้ามตอบแทนด้วยการเลือกปฏิบัติในอนาคต'],
+d:'ตอบ ตัวเลือกที่ระบุว่ารับได้ตามประเพณี ภายในเกณฑ์ และต้องรักษาความเป็นกลาง',e:['✓ ครบทั้งเงื่อนไขมูลค่า โอกาส และความเป็นกลาง','✗ กฎหมายไม่ได้ห้ามทุกกรณี (แต่ปฏิเสธได้เสมอถ้าไม่สบายใจ)','✗ การเร่งงานเป็นการตอบแทนคือการเลือกปฏิบัติ ผิดจริยธรรม','✗ "ทุกมูลค่า" ผิด ต้องอยู่ในเกณฑ์ที่กำหนด'],
+f:'รับของ: ดู 3 อย่าง = โอกาสตามประเพณี + มูลค่าในเกณฑ์ + ไม่มีผลต่อหน้าที่',g:'คิดว่าห้ามรับทุกกรณี หรือรับได้ทุกมูลค่าหลังงานเสร็จ',h:'ตัวเลขเกณฑ์มูลค่าควรเปิดประกาศ ป.ป.ช. ฉบับปัจจุบันยืนยัน'}},
+
+/* ---------- คิดวิเคราะห์ (ข้อคงที่) ---------- */
+{id:'a07',s:'ana',t:'การสรุปเหตุผล',l:'ana-logic',lv:'A',q:'ข้อความ: (1) นักเรียนทุกคนชอบอ่านหนังสือ (2) สมชายชอบอ่านหนังสือ\nข้อสรุป: สมชายเป็นนักเรียน\nข้อสรุปนี้เป็นอย่างไร',ch:['ข้อสรุปถูก','ข้อสรุปผิด','ข้อสรุปไม่แน่ชัด','ข้อความทั้งสองขัดแย้งกัน'],a:2,x:{
+a:'ตรวจว่าข้อสรุปตามมา "แน่นอน" หรือไม่',
+b:'(1) นักเรียน ⊂ คนชอบอ่านหนังสือ\n(2) สมชาย ∈ คนชอบอ่านหนังสือ',
+c:['ขั้นที่ 1 วาดวงใหญ่ = คนชอบอ่านหนังสือ','ขั้นที่ 2 วาดวงเล็กข้างใน = นักเรียน','ขั้นที่ 3 สมชายอยู่ในวงใหญ่ แต่วางได้ 2 แบบ: ในวงนักเรียน หรือในวงใหญ่แต่นอกวงนักเรียน','ขั้นที่ 4 เป็นไปได้ทั้งสองแบบ → สรุปแน่นอนไม่ได้'],
+d:'ตอบ ข้อสรุปไม่แน่ชัด',e:['✗ ไม่ได้ตามมาแน่นอน','✗ ก็ไม่ได้ผิดแน่นอน เพราะสมชายอาจเป็นนักเรียนก็ได้','✓ เป็นได้ทั้งสองกรณี','✗ ข้อความไม่ขัดแย้งกัน'],
+f:'"ทุก A เป็น B" + "x เป็น B" → x เป็น A ไม่แน่ชัด (กลับทิศไม่ได้)',g:'กลับทิศประโยค "ทุก A เป็น B" เป็น "ทุก B เป็น A"',h:'อยู่ในวงใหญ่ ไม่จำเป็นต้องอยู่ในวงเล็ก'}},
+
+{id:'a08',s:'ana',t:'การสรุปเหตุผล',l:'ana-logic',lv:'B',q:'ข้อความ: (1) ไม่มีข้าราชการคนใดทุจริต (2) นายเขียวทุจริต\nข้อสรุป: นายเขียวไม่ใช่ข้าราชการ\nข้อสรุปนี้เป็นอย่างไร',ch:['ข้อสรุปผิด','ข้อสรุปถูก','ข้อสรุปไม่แน่ชัด','ข้อความทั้งสองขัดแย้งกัน'],a:1,x:{
+a:'ใช้วงกลมที่ "แยกจากกัน" ตรวจข้อสรุป',
+b:'(1) ข้าราชการ ∩ คนทุจริต = ว่าง (สองวงไม่ทับกันเลย)\n(2) นายเขียว ∈ คนทุจริต',
+c:['ขั้นที่ 1 "ไม่มี A ใดเป็น B" → วาดวง A และวง B แยกกัน ไม่ทับกัน','ขั้นที่ 2 วางนายเขียวในวงคนทุจริต','ขั้นที่ 3 วงคนทุจริตไม่ทับวงข้าราชการเลย → นายเขียวอยู่นอกวงข้าราชการแน่นอน','ขั้นที่ 4 ข้อสรุปตามมาแน่นอน'],
+d:'ตอบ ข้อสรุปถูก',e:['✗ ไม่มีกรณีที่นายเขียวเป็นข้าราชการได้ตามเงื่อนไข','✓','✗ ข้อนี้สรุปได้แน่นอน','✗ ไม่ขัดแย้งกัน'],
+f:'"ไม่มี A ใดเป็น B" + "x เป็น B" → "x ไม่เป็น A" ถูกเสมอ',g:'ใช้ความรู้สึกว่ามีข้าราชการทุจริตจริงในชีวิต',h:'ตอบตามเงื่อนไขในโจทย์เท่านั้น'}},
+
+{id:'a09',s:'ana',t:'การสรุปเหตุผล',l:'ana-logic',lv:'B',q:'ข้อความ: (1) แมวบางตัวเป็นสีดำ (2) สิ่งที่เป็นสีดำทุกชนิดชอบนอน\nข้อสรุป: แมวบางตัวชอบนอน\nข้อสรุปนี้เป็นอย่างไร',ch:['ข้อสรุปไม่แน่ชัด','ข้อสรุปผิด','ข้อสรุปถูก','ข้อความทั้งสองขัดแย้งกัน'],a:2,x:{
+a:'ตรวจข้อสรุปจาก "บาง" + "ทุก"',
+b:'(1) แมว ∩ สีดำ ≠ ว่าง (มีแมวอย่างน้อย 1 ตัวที่ดำ)\n(2) สีดำ ⊂ ชอบนอน',
+c:['ขั้นที่ 1 วาดวงสีดำ และวาดวงแมวทับบางส่วนกับวงสีดำ (เพราะแมว "บางตัว" ดำ)','ขั้นที่ 2 วงสีดำทั้งหมดอยู่ในวงชอบนอน (เพราะ "ทุกชนิด")','ขั้นที่ 3 ส่วนที่แมวทับกับสีดำ จึงอยู่ในวงชอบนอนด้วย','ขั้นที่ 4 มีแมวอย่างน้อยหนึ่งตัวที่ชอบนอนแน่นอน → ข้อสรุปถูก'],
+d:'ตอบ ข้อสรุปถูก',e:['✗ ข้อนี้สรุปได้แน่นอน','✗ ไม่มีกรณีที่แมวทุกตัวไม่ชอบนอน','✓','✗ ไม่ขัดแย้งกัน'],
+f:'"บาง A เป็น B" + "ทุก B เป็น C" → "บาง A เป็น C" ถูกเสมอ',g:'เห็นคำว่า "บาง" แล้วตอบไม่แน่ชัดทันที',h:'"บาง" + "ทุก" (ต่อกันถูกทิศ) → สรุปแบบ "บาง" ได้'}},
+
+{id:'a10',s:'ana',t:'การสรุปเหตุผล',l:'ana-logic',lv:'C',q:'ข้อความ: (1) ข้าราชการบางคนเป็นนักกีฬา (2) นักกีฬาบางคนเป็นนักร้อง\nข้อสรุป: ข้าราชการบางคนเป็นนักร้อง\nข้อสรุปนี้เป็นอย่างไร',ch:['ข้อสรุปถูก','ข้อสรุปไม่แน่ชัด','ข้อสรุปผิด','ข้อความทั้งสองขัดแย้งกัน'],a:1,x:{
+a:'ตรวจข้อสรุปจาก "บาง" + "บาง"',
+b:'(1) ข้าราชการ ∩ นักกีฬา ≠ ว่าง\n(2) นักกีฬา ∩ นักร้อง ≠ ว่าง',
+c:['ขั้นที่ 1 วาดวงนักกีฬาตรงกลาง','ขั้นที่ 2 วาดวงข้าราชการทับด้านซ้ายของนักกีฬา และวงนักร้องทับด้านขวาของนักกีฬา','ขั้นที่ 3 แบบที่ 1: วงข้าราชการกับวงนักร้องไม่ทับกันเลย → ข้อสรุปผิด','ขั้นที่ 4 แบบที่ 2: วาดให้ทั้งสามวงทับกันตรงกลาง → ข้อสรุปถูก','ขั้นที่ 5 วาดได้ทั้งสองแบบโดยไม่ขัดเงื่อนไข → ไม่แน่ชัด'],
+d:'ตอบ ข้อสรุปไม่แน่ชัด',e:['✗ ไม่จำเป็นต้องเป็นอย่างนั้นเสมอ','✓ เป็นได้ทั้งสองกรณี','✗ ก็ไม่ได้ผิดแน่นอน','✗ ไม่ขัดแย้งกัน'],
+f:'"บาง" + "บาง" → สรุปไม่ได้แน่นอนเสมอ',g:'เชื่อมสองข้อความผ่านนักกีฬาเหมือนเป็น "ทุก"',h:'บาง + บาง = ไม่แน่ชัด'}},
+
+{id:'a11',s:'ana',t:'การสรุปเหตุผล',l:'ana-logic',lv:'C',q:'ข้อความ: (1) ทุกคนที่สอบผ่านได้อ่านหนังสือ (2) แดงไม่ได้อ่านหนังสือ\nข้อสรุป: แดงสอบไม่ผ่าน\nข้อสรุปนี้เป็นอย่างไร',ch:['ข้อสรุปไม่แน่ชัด','ข้อสรุปผิด','ข้อความทั้งสองขัดแย้งกัน','ข้อสรุปถูก'],a:3,x:{
+a:'ใช้วงกลม (หรือหลักแย้งสลับที่) ตรวจข้อสรุป',
+b:'(1) คนสอบผ่าน ⊂ คนอ่านหนังสือ\n(2) แดง ∉ คนอ่านหนังสือ',
+c:['ขั้นที่ 1 วาดวงใหญ่ = คนอ่านหนังสือ และวงเล็กข้างใน = คนสอบผ่าน','ขั้นที่ 2 แดงไม่ได้อ่าน → วางแดงนอกวงใหญ่','ขั้นที่ 3 อยู่นอกวงใหญ่ ย่อมอยู่นอกวงเล็กที่อยู่ข้างในด้วย','ขั้นที่ 4 แดงจึงไม่อยู่ในกลุ่มคนสอบผ่านแน่นอน → ข้อสรุปถูก'],
+d:'ตอบ ข้อสรุปถูก',e:['✗ ข้อนี้สรุปได้แน่นอน','✗ ไม่มีกรณีที่แดงสอบผ่านได้ตามเงื่อนไข','✗ ไม่ขัดแย้งกัน','✓'],
+f:'"ทุก A เป็น B" + "x ไม่เป็น B" → "x ไม่เป็น A" ถูกเสมอ (แย้งสลับที่)',g:'สับสนกับกรณี "x ไม่เป็น A" → "x ไม่เป็น B" ซึ่งไม่แน่ชัด',h:'ถ้า p แล้ว q · ไม่ q → ไม่ p (ถูกเสมอ)'}},
+
+{id:'a12',s:'ana',t:'เงื่อนไขสัญลักษณ์',l:'ana-logic',lv:'B',q:'กำหนดให้ A > B และ B ≥ C\nข้อสรุป: A > C\nข้อสรุปนี้เป็นอย่างไร',ch:['ผิด','ไม่แน่ชัด','ถูก','ข้อมูลขัดแย้งกัน'],a:2,x:{
+a:'ต่อสายความสัมพันธ์ที่มีทั้ง > และ ≥',
+b:'A > B, B ≥ C',
+c:['ขั้นที่ 1 เครื่องหมายหันทางเดียวกัน (> และ ≥) จึงต่อกันได้: A > B ≥ C','ขั้นที่ 2 กรณี B > C: A > B > C → A > C','ขั้นที่ 3 กรณี B = C: A > B = C → A > C','ขั้นที่ 4 ทุกกรณีได้ A > C → ถูก'],
+d:'ตอบ ถูก',e:['✗ ทุกกรณีได้ A > C','✗ ไม่มีกรณีใดที่ A ≤ C','✓','✗ ข้อมูลไม่ขัดแย้งกัน'],
+f:'> ต่อกับ ≥ ผลคือ > (ถ้ามี > อย่างน้อยหนึ่งตัวในสาย)',g:'เห็น ≥ แล้วตอบไม่แน่ชัดทันที',h:'> และ ≥ → ผลเป็น > · ≥ และ ≥ → ผลเป็น ≥'}},
+
+{id:'a13',s:'ana',t:'เงื่อนไขสัญลักษณ์',l:'ana-logic',lv:'C',q:'กำหนดให้ A ≥ B, B > C และ C < D\nข้อสรุป: A > D\nข้อสรุปนี้เป็นอย่างไร',ch:['ถูก','ผิด','ไม่แน่ชัด','ข้อมูลขัดแย้งกัน'],a:2,x:{
+a:'ตรวจว่า A กับ D อยู่ในสายเดียวกันหรือไม่',
+b:'A ≥ B > C และ C < D (คือ D > C)',
+c:['ขั้นที่ 1 ต่อสายแรก: A ≥ B > C → A > C','ขั้นที่ 2 เงื่อนไข C < D เขียนใหม่เป็น D > C','ขั้นที่ 3 ตอนนี้รู้แค่ว่า A > C และ D > C (ทั้งคู่มากกว่า C) แต่ไม่รู้ว่า A กับ D ใครมากกว่า','ขั้นที่ 4 ลองแทนเลข: C=1, B=2, A=3, D=10 → A < D / ถ้า D=2 → A > D → เป็นได้ทั้งสองแบบ'],
+d:'ตอบ ไม่แน่ชัด',e:['✗ ไม่ได้เป็นจริงเสมอ','✗ ก็ไม่ได้ผิดเสมอ','✓ ความสัมพันธ์ A กับ D ไม่ได้ถูกกำหนด','✗ ข้อมูลไม่ขัดแย้งกัน'],
+f:'เครื่องหมายสวนทางกัน (> ... <) ที่ตัวกลาง → สรุปตัวหัวกับตัวท้ายไม่ได้',g:'ต่อสาย A > ... > D โดยไม่ดูทิศของ <',h:'ทดลองแทนตัวเลข 2 ชุด ถ้าได้ผลต่างกัน = ไม่แน่ชัด'}},
+
+{id:'a14',s:'ana',t:'เงื่อนไขภาษา (เรียงลำดับ)',l:'ana-logic',lv:'A',q:'ก สูงกว่า ข, ค เตี้ยกว่า ข และ ง สูงกว่า ก ใครเตี้ยที่สุด',ch:['ก','ข','ค','ง'],a:2,x:{
+a:'เรียงลำดับความสูงจากเงื่อนไข 3 ข้อ',
+b:'ก > ข · ค < ข (คือ ข > ค) · ง > ก',
+c:['ขั้นที่ 1 เงื่อนไขแรก: ก > ข','ขั้นที่ 2 เพิ่ม ข > ค: ก > ข > ค','ขั้นที่ 3 เพิ่ม ง > ก: ง > ก > ข > ค','ขั้นที่ 4 เตี้ยที่สุดคือคนท้ายสาย = ค'],
+d:'ตอบ ค',e:['ก ✗ อยู่อันดับ 2','ข ✗ อยู่อันดับ 3','ค ✓ เตี้ยที่สุด','ง ✗ สูงที่สุด'],
+f:'เปลี่ยนคำว่า "เตี้ยกว่า" เป็น "สูงกว่า" โดยสลับข้าง ให้ทุกเงื่อนไขใช้เครื่องหมายทิศเดียวกัน',g:'อ่าน "ค เตี้ยกว่า ข" กลับด้าน',h:'เขียนเป็นสายเดียว: ง > ก > ข > ค'}},
+
+{id:'a15',s:'ana',t:'เงื่อนไขภาษา (เรียงลำดับ)',l:'ana-logic',lv:'B',q:'สมศรีมาถึงก่อนสมชาย สมชายมาถึงหลังสมหมาย และสมหมายมาถึงก่อนสมศรี ใครมาถึงเป็นคนแรก',ch:['สมชาย','สมศรี','สมหมาย','สรุปไม่ได้'],a:2,x:{
+a:'เรียงลำดับการมาถึงของ 3 คน',
+b:'สมศรี ก่อน สมชาย\nสมหมาย ก่อน สมชาย\nสมหมาย ก่อน สมศรี',
+c:['ขั้นที่ 1 เงื่อนไข 3: สมหมาย → สมศรี','ขั้นที่ 2 เงื่อนไข 1: สมศรี → สมชาย ต่อได้: สมหมาย → สมศรี → สมชาย','ขั้นที่ 3 เงื่อนไข 2 (สมหมายก่อนสมชาย) สอดคล้องกับสายนี้','ขั้นที่ 4 คนแรก = สมหมาย'],
+d:'ตอบ สมหมาย',e:['สมชาย ✗ มาเป็นคนสุดท้าย','สมศรี ✗ มาเป็นคนที่สอง','สมหมาย ✓ มาเป็นคนแรก','สรุปไม่ได้ ✗ เงื่อนไขกำหนดลำดับครบแล้ว'],
+f:'เริ่มจากเงื่อนไขที่เชื่อมกับคนอื่นได้มากที่สุด แล้วต่อสาย',g:'อ่าน "สมชายมาถึงหลังสมหมาย" กลับด้าน',h:'สมหมาย → สมศรี → สมชาย'}},
+
+{id:'a16',s:'ana',t:'อัตราส่วน: งานและเวลา',l:'ana-ratio',lv:'B',q:'คนงาน 3 คนทำงานชิ้นหนึ่งเสร็จใน 6 วัน ถ้าใช้คนงาน 9 คน (ทำงานเร็วเท่ากันทุกคน) จะทำงานชิ้นนี้เสร็จในกี่วัน',ch:['18 วัน','9 วัน','3 วัน','2 วัน'],a:3,x:{
+a:'คนมากขึ้น งานเสร็จเร็วขึ้น → แปรผกผัน',
+b:'3 คน → 6 วัน\n9 คน → ? วัน',
+c:['ขั้นที่ 1 หา "ปริมาณงาน" ในหน่วย คน-วัน: 3 × 6 = 18 คน-วัน','ขั้นที่ 2 งานเท่าเดิม = 18 คน-วัน','ขั้นที่ 3 ใช้ 9 คน: 18 ÷ 9 = 2 วัน','ขั้นที่ 4 ตรวจ: คนเพิ่ม 3 เท่า วันลดลง 3 เท่า (6 ÷ 3 = 2) ✓'],
+d:'ตอบ 2 วัน',e:['18 วัน ✗ คูณแทนหาร (คิดเป็นแปรผันตรง)','9 วัน ✗ ไม่มีที่มาจากการคำนวณ','3 วัน ✗ ลดวันลงครึ่งเดียว','2 วัน ✓ 18 คน-วัน ÷ 9 คน'],
+f:'คน × วัน = ปริมาณงาน (คงที่) → คน₁ × วัน₁ = คน₂ × วัน₂',g:'คิดเป็นสัดส่วนตรง: คนมากขึ้น วันมากขึ้น',h:'งานเท่ากัน: 3 × 6 = 9 × ? → ? = 2'}},
+
+{id:'a17',s:'ana',t:'ร้อยละ: ส่วนลดซ้อน',l:'ana-pct',lv:'C',q:'สินค้าชิ้นหนึ่งลดราคา 20% แล้วลดต่ออีก 10% จากราคาที่ลดแล้ว รวมแล้วลดราคาจากราคาเดิมกี่เปอร์เซ็นต์',ch:['30%','28%','25%','32%'],a:1,x:{
+a:'ส่วนลดซ้อน ห้ามบวกเปอร์เซ็นต์ตรง ๆ',
+b:'ลดครั้งแรก 20% · ลดครั้งที่สอง 10% ของราคาที่ลดแล้ว',
+c:['ขั้นที่ 1 สมมติราคาเดิม 100 บาท (ทำให้คิดเปอร์เซ็นต์ง่าย)','ขั้นที่ 2 ลด 20%: 100 − 20 = 80 บาท','ขั้นที่ 3 ลดอีก 10% ของ 80: 80 × 10/100 = 8 → 80 − 8 = 72 บาท','ขั้นที่ 4 ลดไปทั้งหมด: 100 − 72 = 28 บาท = 28% ของราคาเดิม'],
+d:'ตอบ 28%',e:['30% ✗ บวก 20 + 10 ตรง ๆ ซึ่งผิดเพราะครั้งที่สองคิดจากฐานที่เล็กลง','28% ✓','25% ✗ ไม่มีที่มาจากการคำนวณ','32% ✗ ไม่มีที่มาจากการคำนวณ'],
+f:'ส่วนลดซ้อน: ราคาสุดท้าย = เดิม × (1 − a) × (1 − b) → 0.8 × 0.9 = 0.72',g:'บวกเปอร์เซ็นต์ 20 + 10 = 30',h:'สมมติราคาเดิม 100 เสมอเมื่อถามเป็นเปอร์เซ็นต์'}},
+
+{id:'a18',s:'ana',t:'โจทย์ปัญหา: อายุ',l:'ana-ratio',lv:'C',q:'ปัจจุบันพ่ออายุเป็น 3 เท่าของลูก อีก 10 ปีข้างหน้าพ่อจะมีอายุเป็น 2 เท่าของลูก ปัจจุบันลูกอายุกี่ปี',ch:['5 ปี','10 ปี','15 ปี','20 ปี'],a:1,x:{
+a:'ตั้งสมการจากความสัมพันธ์อายุสองช่วงเวลา',
+b:'ให้ลูกอายุ x ปี → พ่ออายุ 3x ปี\nอีก 10 ปี: ลูก x + 10, พ่อ 3x + 10',
+c:['ขั้นที่ 1 อีก 10 ปี พ่อเป็น 2 เท่าของลูก: 3x + 10 = 2(x + 10)','ขั้นที่ 2 กระจาย: 3x + 10 = 2x + 20','ขั้นที่ 3 ย้ายข้าง: 3x − 2x = 20 − 10 → x = 10','ขั้นที่ 4 ตรวจ: ลูก 10 พ่อ 30 · อีก 10 ปี ลูก 20 พ่อ 40 = 2 เท่า ✓'],
+d:'ตอบ 10 ปี',e:['5 ปี ✗ ตรวจ: พ่อ 15 · อีก 10 ปี 25 กับ 15 ไม่ใช่ 2 เท่า','10 ปี ✓','15 ปี ✗ ตรวจ: พ่อ 45 · อีก 10 ปี 55 กับ 25 ไม่ใช่ 2 เท่า','20 ปี ✗ ตรวจ: พ่อ 60 · อีก 10 ปี 70 กับ 30 ไม่ใช่ 2 เท่า'],
+f:'อายุเพิ่มเท่ากันทุกคน (+10 ทั้งพ่อและลูก) · ถ้ารีบ ให้แทนตัวเลือกลงไปตรวจ',g:'บวก 10 ให้พ่อคนเดียว',h:'ทางลัดในห้องสอบ: แทนตัวเลือกทีละข้อ'}},
+
+{id:'a19',s:'ana',t:'อนุกรม: วันในสัปดาห์',l:'ana-series',lv:'B',q:'วันนี้เป็นวันพุธ อีก 100 วันข้างหน้าจะตรงกับวันอะไร',ch:['วันพฤหัสบดี','วันศุกร์','วันเสาร์','วันพุธ'],a:1,x:{
+a:'วันในสัปดาห์วนซ้ำทุก 7 วัน ใช้เศษจากการหาร 7',
+b:'วันนี้ = พุธ · เลื่อนไป 100 วัน',
+c:['ขั้นที่ 1 ทุก 7 วันจะกลับมาเป็นวันเดิม','ขั้นที่ 2 100 ÷ 7 = 14 รอบ เศษ 2 (เพราะ 7 × 14 = 98, 100 − 98 = 2)','ขั้นที่ 3 14 รอบเต็มกลับมาเป็นวันพุธ แล้วเลื่อนต่ออีก 2 วัน','ขั้นที่ 4 พุธ → พฤหัสบดี (1) → ศุกร์ (2)'],
+d:'ตอบ วันศุกร์',e:['วันพฤหัสบดี ✗ เลื่อนแค่ 1 วัน','วันศุกร์ ✓ เศษ 2','วันเสาร์ ✗ เลื่อน 3 วัน','วันพุธ ✗ ใช้ได้เมื่อหารลงตัว แต่ 100 หาร 7 เหลือเศษ 2'],
+f:'วันในสัปดาห์: เอาจำนวนวัน หาร 7 แล้วเลื่อนเท่ากับเศษ',g:'นับ 100 หาร 7 แล้วใช้ผลหาร (14) แทนเศษ',h:'เศษจากการหาร 7 = จำนวนวันที่ต้องเลื่อน'}},
+
+{id:'a20',s:'ana',t:'การสรุปเหตุผล',l:'ana-logic',lv:'C',q:'ข้อความ: (1) ถ้าฝนตก ถนนจะเปียก (2) วันนี้ถนนเปียก\nข้อสรุป: วันนี้ฝนตก\nข้อสรุปนี้เป็นอย่างไร',ch:['ข้อสรุปถูก','ข้อสรุปผิด','ข้อสรุปไม่แน่ชัด','ข้อความทั้งสองขัดแย้งกัน'],a:2,x:{
+a:'ตรวจการสรุปจากเงื่อนไข "ถ้า...แล้ว..." เมื่อรู้ผล',
+b:'(1) ฝนตก → ถนนเปียก\n(2) ถนนเปียก (รู้ "ผล")',
+c:['ขั้นที่ 1 "ถ้า p แล้ว q" บอกว่าเมื่อมี p ต้องมี q แต่ไม่ได้บอกว่า q เกิดจาก p เท่านั้น','ขั้นที่ 2 ถนนอาจเปียกจากสาเหตุอื่น เช่น มีคนล้างถนน','ขั้นที่ 3 เมื่อรู้แค่ q จึงสรุป p แน่นอนไม่ได้','ขั้นที่ 4 ฝนอาจตกหรือไม่ตกก็ได้ → ไม่แน่ชัด'],
+d:'ตอบ ข้อสรุปไม่แน่ชัด',e:['✗ เป็นการสรุปจากผลไปหาเหตุ ซึ่งไม่แน่นอน','✗ ฝนอาจตกจริงก็ได้','✓','✗ ข้อความไม่ขัดแย้งกัน'],
+f:'p → q: รู้ p สรุป q ได้ · รู้ ไม่ q สรุป ไม่ p ได้ · รู้ q สรุป p ไม่ได้ · รู้ ไม่ p สรุป ไม่ q ไม่ได้',g:'กลับเงื่อนไขเป็น "ถ้าถนนเปียก แล้วฝนตก"',h:'รู้ผล ห้ามสรุปเหตุ'}}
+);
 /* v1.2.0: สลับตำแหน่งตัวเลือกของข้อใหม่แบบคงที่ (ไม่สุ่มทุกครั้ง) เพื่อไม่ให้คำตอบกระจุกที่ข้อ ก.
    ข้อ Error Identification ไม่สลับ เพราะตัวเลือกต้องตรงกับ (A)-(D) ในโจทย์ */
 (function(){

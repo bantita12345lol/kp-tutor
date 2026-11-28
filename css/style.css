@@ -57,6 +57,9 @@ main{max-width:720px;margin:0 auto;padding-block:16px 110px;padding-left:max(16p
 .pill{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--ink2);white-space:nowrap}
 .pill.eng{background:color-mix(in srgb,var(--eng) 15%,transparent);color:var(--eng)}
 .pill.law{background:color-mix(in srgb,var(--law) 15%,transparent);color:var(--law)}
+.pill.lvA{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.pill.lvB{background:color-mix(in srgb,var(--pencil) 16%,transparent);color:var(--ink)}
+.pill.lvC{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
 .pill.ana{background:color-mix(in srgb,var(--ana) 15%,transparent);color:var(--ana)}
 .pill.ok{background:var(--good-soft);color:var(--good)}.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
 .seg{display:inline-flex;background:var(--soft);border-radius:9px;padding:3px}

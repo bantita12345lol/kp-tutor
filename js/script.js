@@ -21,7 +21,7 @@ const pct=(c,n)=>n?Math.round(c/n*100):0;
 const fmtT=sec=>{sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0');};
 
 /* ---------- state & storage (IndexedDB หลัก + LocalStorage สำรอง + บัญชี Claude เมื่อเปิดใน Claude) ---------- */
-const APP={id:'kp-civil-exam-tutor',name:'ครู ก.พ. ส่วนตัว',version:'1.4.2',schema:2};
+const APP={id:'kp-civil-exam-tutor',name:'ครู ก.พ. ส่วนตัว',version:'1.5.0',schema:2};
 const KEY='kp-tutor-v1', KEY_SET='kp-tutor-settings', IDB_NAME='kp-tutor', IDB_STORE='kv';
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
 /* เว็บแอป (PWA) = เปิดผ่าน http(s) นอก Claude */
@@ -195,9 +195,22 @@ function pickStatic(subj,n){
   let pool=BANK.filter(q=>q.s===subj&&lessonUnlocked(q.l));
   const frontier=order.filter(id=>!lessonUnlocked(id));
   for(const id of frontier){ if(pool.length>=n) break; pool=pool.concat(BANK.filter(q=>q.s===subj&&q.l===id)); }
-  pool=[...new Set(pool)].map(q=>[q.id,scoreStatic(q.id)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
-  const out=pool.slice(0,n); let i=0; while(out.length<n&&pool.length){out.push(pool[i%pool.length]);i++;}
+  const rank=arr=>[...new Set(arr)].map(q=>[q.id,scoreStatic(q.id)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  const out=rank(pool).slice(0,n);
+  /* v1.5.0: ไม่เติมข้อซ้ำในชุดเดียวกัน — ถ้าไม่พอ ดึงข้ออื่นของวิชาเดียวกันที่ยังไม่อยู่ในชุด */
+  if(out.length<n){ const have=new Set(out); for(const id of rank(BANK.filter(q=>q.s===subj&&!have.has(q.id)))){ if(out.length>=n) break; out.push(id); } }
   return out;
+}
+/* v1.5.0: ชุดตามระดับ ง่าย/กลาง/ยาก — ข้อที่ยังไม่เคยทำมาก่อน ไม่มีข้อซ้ำในชุด */
+const LV_TH={A:'ง่าย',B:'กลาง',C:'ยาก'};
+function lvCount(subj,lv){ return BANK.filter(q=>q.s===subj&&q.lv===lv).length; }
+function lvSeen(subj,lv){ return BANK.filter(q=>q.s===subj&&q.lv===lv&&S.seen[q.id]).length; }
+function pickLevel(subj,lv,n){
+  const ids=BANK.filter(q=>q.s===subj&&q.lv===lv).map(q=>[q.id,scoreStatic(q.id)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]).slice(0,n);
+  if(subj!=='ana') return shuffle(ids);
+  const out=ids.slice(0,Math.min(ids.length,Math.ceil(n/2))); const used=new Set();
+  while(out.length<n){ let k=GEN_KEYS[Math.floor(Math.random()*GEN_KEYS.length)]; if(used.size<GEN_KEYS.length&&used.has(k)) continue; used.add(k); out.push('g:'+k+':'+newSeed()+':'+lv); }
+  return shuffle(out);
 }
 function pickAna(n){
   const stat=pickStatic('ana',Math.min(4,n));
@@ -444,6 +457,8 @@ function vPractice(){
    '<div class="grid2"><button class="btn pri" data-act="mock">Mock 100 ข้อ · 3 ชม.</button><button class="btn" data-act="mini">Mini mock 30 ข้อ · 54 นาที</button></div>'+
    (mocks.length?'<div class="tblw"><table><tr><th>วันที่</th><th>ชุด</th><th>วิเคราะห์</th><th>อังกฤษ</th><th>กฎหมาย</th></tr>'+mocks.map(m=>'<tr><td>'+thDate(m.d)+'</td><td>'+(m.kind==='mock'?'100':'30')+'</td>'+['ana','eng','law'].map(s=>'<td class="n">'+pct(m[s][0],m[s][1])+'%</td>').join('')+'</tr>').join('')+'</table></div>':'')+
    '<p class="small muted" style="margin:0">คลังที่ตรวจแล้ว: อังกฤษ '+BANK.filter(q=>q.s==='eng').length+' ข้อ · กฎหมาย '+BANK.filter(q=>q.s==='law').length+' ข้อ · คิดวิเคราะห์สร้างใหม่ได้ไม่จำกัด (คำนวณเฉลยจากสูตรทุกข้อ) เมื่อข้อใหม่หมด ระบบจะเน้นข้อที่เคยผิดและข้อที่ตอบถูกนานแล้ว Mock จึงยังไม่ใช่ "ข้อสอบชุดใหม่ที่ไม่เคยเห็น" สำหรับอังกฤษและกฎหมายจนกว่าคลังจะใหญ่ขึ้น</p></div>'+
+   '<div class="card"><h3>ฝึกตามระดับ ง่าย · กลาง · ยาก</h3><p class="small muted" style="margin:0 0 8px">ชุดละ 10 ข้อ ไม่มีข้อซ้ำในชุด เลือกข้อที่ยังไม่เคยทำก่อน ตัวเลข = ทำแล้ว/ทั้งหมดในคลัง (คิดวิเคราะห์ผสมโจทย์ที่สร้างใหม่ทุกครั้ง)</p><div class="tblw"><table><tr><th>วิชา</th>'+['A','B','C'].map(l=>'<th>'+LV_TH[l]+'</th>').join('')+'</tr>'+
+     ['ana','eng','law'].map(s=>'<tr><td>'+SUBJ[s]+'</td>'+['A','B','C'].map(l=>'<td><button class="chip" data-act="level" data-s="'+s+'" data-lv="'+l+'">'+LV_TH[l]+' <span class="num small">'+lvSeen(s,l)+'/'+lvCount(s,l)+'</span></button></td>').join('')+'</tr>').join('')+'</table></div></div>'+
    '<div class="card"><h3>ฝึกรายหัวข้อ</h3><div class="chips">'+GEN_KEYS.map(k=>'<button class="chip" data-act="topic" data-k="'+k+'">'+esc(GEN[k].t)+'</button>').join('')+'</div></div>';
 }
 function mockIds(nA,nE,nL){ const ana=[]; const st=shuffle(BANK.filter(q=>q.s==='ana').map(q=>q.id)).slice(0,Math.min(6,Math.round(nA/8)));
@@ -472,7 +487,7 @@ function vQuiz(){
     (c.confirm?'<div class="note basic">ยืนยันส่งคำตอบ? ยังไม่ได้ตอบ '+(c.ids.length-answered)+' ข้อ ข้อที่ไม่ตอบนับเป็นผิด<div class="grid2" style="margin-top:8px"><button class="btn" data-act="unconfirm">กลับไปทำต่อ</button><button class="btn pri" data-act="submit">ยืนยันส่ง</button></div></div>':'<button class="btn pri block" data-act="confirm">ส่งคำตอบ</button>'):'';
   return '<div class="card"><div class="qhead"><b>'+esc(c.title)+'</b><span class="sp"></span><span class="timer" id="timer">'+(learn?fmtT((Date.now()-c.qt0)/1000):'เหลือ '+fmtT(c.limit-(Date.now()-c.t0)/1000))+'</span></div>'+
    '<div class="bar"><i style="width:'+((c.i+(shown?1:0))/c.ids.length*100)+'%"></i></div>'+
-   '<div class="qhead">'+subjPill(q.s)+'<span class="pill">'+esc(q.t)+'</span><span class="pill">ระดับ '+q.lv+'</span><span class="sp"></span><span class="num small">ข้อ '+(c.i+1)+'/'+c.ids.length+'</span></div>'+
+   '<div class="qhead">'+subjPill(q.s)+'<span class="pill">'+esc(q.t)+'</span><span class="pill lv'+q.lv+'">'+(LV_TH[q.lv]||q.lv)+'</span><span class="sp"></span><span class="num small">ข้อ '+(c.i+1)+'/'+c.ids.length+'</span></div>'+
    '<div class="qtext">'+esc(q.q)+'</div>'+tbl+'<div class="opts">'+opts+'</div>'+after+examNav+'</div>'+
    '<div class="row"><button class="btn ghost small" data-act="quit">พักไว้ก่อน (ทำต่อได้ภายหลัง)</button>'+(learn?'':'')+'</div>';
 }
@@ -567,6 +582,7 @@ document.addEventListener('click',async e=>{
   if(a==='all60'){ ensureDaily(); startSession({kind:'all',title:'ชุดรวม 60 ข้อ',ids:S.daily.ids.ana.concat(S.daily.ids.eng,S.daily.ids.law)}); return; }
   if(a==='mock'){ startSession({kind:'mock',title:'Mock Exam 100 ข้อ',ids:mockIds(50,25,25),mode:'exam',limit:3*3600}); return; }
   if(a==='mini'){ startSession({kind:'mini',title:'Mini mock 30 ข้อ',ids:mockIds(14,8,8),mode:'exam',limit:30*SEC_PER_Q}); return; }
+  if(a==='level'){ const s=d.s,lv=d.lv; const ids=pickLevel(s,lv,10); if(!ids.length){ toast('ยังไม่มีข้อระดับนี้'); return; } startSession({kind:'level',sub:s,title:SUBJ[s]+' · ระดับ'+LV_TH[lv],ids}); return; }
   if(a==='topic'){ const k=d.k; const ids=[]; for(let i=0;i<10;i++) ids.push('g:'+k+':'+newSeed()+':'+genLevel(k)); startSession({kind:'topic',title:GEN[k].t,ids}); return; }
   if(a==='diag'){ startSession({kind:'diag',title:'แบบวัดพื้นฐาน',ids:diagIds(),mode:'exam',limit:14*90}); return; }
   if(a==='review'){ const t=todayStr(); const due=S.mistakes.filter(m=>!m.fixed&&m.rev<=t).slice(0,30).map(m=>m.id); if(!due.length) return; startSession({kind:'review',title:'ทบทวนข้อผิด',ids:due,mode:'learn'}); return; }
