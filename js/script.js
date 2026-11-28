@@ -21,7 +21,7 @@ const pct=(c,n)=>n?Math.round(c/n*100):0;
 const fmtT=sec=>{sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0');};
 
 /* ---------- state & storage (IndexedDB หลัก + LocalStorage สำรอง + บัญชี Claude เมื่อเปิดใน Claude) ---------- */
-const APP={id:'kp-civil-exam-tutor',name:'ครู ก.พ. ส่วนตัว',version:'1.3.0',schema:2};
+const APP={id:'kp-civil-exam-tutor',name:'ครู ก.พ. ส่วนตัว',version:'1.4.0',schema:2};
 const KEY='kp-tutor-v1', KEY_SET='kp-tutor-settings', IDB_NAME='kp-tutor', IDB_STORE='kv';
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
 /* เว็บแอป (PWA) = เปิดผ่าน http(s) นอก Claude */
@@ -74,11 +74,11 @@ async function initStorage(){
   if(store.idb){ try{ const raw=await idbGet('state'); if(raw){ const o=migrate(JSON.parse(raw)); if((o.ts||0)>(S.ts||0)){ S=o; store.lastStr=raw; render(); } }
       if(S.ts&&!raw) await flush(); }catch(e){ store.idbOk=false; } }
   if(S.ts){ store.last=new Date(S.ts); } setStatus(S.ts?'loaded':'idle');
-  initCloud();
+  initCloud(); if(window.KPSync&&KPSync.active()) KPSync.schedule(800);
 }
 /* --- บัญชี Claude (มีเฉพาะเมื่อเปิดใน Claude) --- */
 let docRef=null, cloudChain=Promise.resolve(), cloudTimer=null;
-function cloudPush(str){ if(!docRef) return; clearTimeout(cloudTimer); cloudTimer=setTimeout(()=>{ const body={blob:str,ts:S.ts}; cloudChain=cloudChain.then(()=>docRef.set(body)).then(()=>{store.cloud='ok';store.cloudLast=new Date();paintSync();}).catch(()=>{store.cloud='error';paintSync();}); },1500); }
+function cloudPush(str){ if(window.KPSync) KPSync.onLocalSave(); if(!docRef) return; clearTimeout(cloudTimer); cloudTimer=setTimeout(()=>{ const body={blob:str,ts:S.ts}; cloudChain=cloudChain.then(()=>docRef.set(body)).then(()=>{store.cloud='ok';store.cloudLast=new Date();paintSync();}).catch(()=>{store.cloud='error';paintSync();}); },1500); }
 async function initCloud(){
   try{ if(!IN_CLAUDE) return;
     const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]); if(!d||!u) return; const id=await u.id(); if(!id) return;
@@ -89,7 +89,7 @@ async function initCloud(){
   }catch(e){ store.cloud='error'; paintSync(); } }
 function paintSync(){ const el=document.getElementById('syncTxt'); if(el) el.textContent=storageLine(); }
 function storageLine(){ const loc=store.idbOk?'IndexedDB':store.lsOk?'LocalStorage':'ไม่มีที่เก็บในเครื่อง';
-  return 'เก็บในเครื่องนี้: '+loc+(store.cloud==='ok'?' · สำรองในบัญชี Claude ด้วย':store.cloud==='error'?' · สำรองในบัญชี Claude ไม่สำเร็จ':'')+(IN_CLAUDE?'':' · ไม่ซิงก์ข้ามเครื่องอัตโนมัติ')+' · Export ไฟล์สำรองเพื่อย้ายเครื่อง'; }
+  return 'เก็บในเครื่องนี้: '+loc+(store.cloud==='ok'?' · สำรองในบัญชี Claude ด้วย':store.cloud==='error'?' · สำรองในบัญชี Claude ไม่สำเร็จ':'')+(IN_CLAUDE?'':window.KPSync&&KPSync.active()?' · '+KPSync.line():' · ไม่ซิงก์ข้ามเครื่องอัตโนมัติ')+' · Export ไฟล์สำรองเพื่อย้ายเครื่อง'; }
 
 /* ---------- Backup / Import / Integrity ---------- */
 function countRecords(s){ let answers=0; for(const d of Object.values(s.days||{})) for(const v of Object.values(d||{})) answers+=(v&&v[0])||0;
@@ -623,7 +623,7 @@ function vBackup(){
    '<tr><td>2. Backup Status</td><td><span class="pill '+st[1]+'">'+st[0]+'</span></td></tr>'+
    '<tr><td>3. Total Records</td><td class="small">คำตอบ '+c.answers+' · วันที่มีสถิติ '+c.days+' · สมุดข้อผิด '+c.mistakes+' · Mock '+c.mocks+' · Flashcards '+c.flashcards+' · บทเรียน '+c.lessons+'</td></tr>'+
    '<tr><td>4. Storage Status</td><td class="small">IndexedDB: '+(store.idbOk?'<span class="pill ok">ใช้งานได้</span>':'<span class="pill bad">ใช้ไม่ได้</span>')+' · LocalStorage: '+(store.lsOk?'<span class="pill ok">ใช้งานได้</span>':store.lsOk===false?'<span class="pill bad">ใช้ไม่ได้</span>':'<span class="pill">ยังไม่ได้ทดสอบ</span>')+'<br>สถานะบันทึก: <b id="saveSt2">'+esc(document.getElementById('saveSt')?document.getElementById('saveSt').textContent:'')+'</b>'+(store.err?'<br><span style="color:var(--bad)">'+esc(store.err)+'</span>':'')+
-     '<br>บัญชี Claude: '+(store.cloud==='ok'?'สำรองอยู่ด้วย (เฉพาะเมื่อเปิดใน Claude)':store.cloud==='error'?'เชื่อมต่อไม่สำเร็จ':IN_CLAUDE?'ไม่ได้เชื่อมต่อ':'ไม่มี (เวอร์ชัน Standalone ไม่ซิงก์ข้ามเครื่อง)')+(bk.persist!=null?'<br>ขอเก็บถาวร: '+(bk.persist?'เบราว์เซอร์อนุญาต':'เบราว์เซอร์ไม่อนุญาต'):'')+'</td></tr>'+
+     (window.KPSync&&!IN_CLAUDE?'<br>'+esc(KPSync.line())+' <button class="linkbtn" data-nav="settings">ตั้งค่า</button>':'')+'<br>บัญชี Claude: '+(store.cloud==='ok'?'สำรองอยู่ด้วย (เฉพาะเมื่อเปิดใน Claude)':store.cloud==='error'?'เชื่อมต่อไม่สำเร็จ':IN_CLAUDE?'ไม่ได้เชื่อมต่อ':'ไม่มี (เวอร์ชัน Standalone ไม่ซิงก์ข้ามเครื่อง)')+(bk.persist!=null?'<br>ขอเก็บถาวร: '+(bk.persist?'เบราว์เซอร์อนุญาต':'เบราว์เซอร์ไม่อนุญาต'):'')+'</td></tr>'+
    '<tr><td>5. Application Version</td><td class="num">'+APP.version+'</td></tr><tr><td>6. Schema Version</td><td class="num">'+APP.schema+'</td></tr></table></div>'+
    (bk.msg?'<div class="note ref">'+esc(bk.msg)+'</div>':'')+
    (bk.text?'<textarea id="bkOut" rows="5" readonly>'+esc(bk.text)+'</textarea><button class="btn" data-act="bk-copy">คัดลอก JSON</button>':'')+
@@ -639,7 +639,7 @@ function vBackup(){
    (integ?'<div class="card"><h3>ผลตรวจความสมบูรณ์ข้อมูล</h3>'+(integ.v.errors.length?'<div class="note" style="background:var(--bad-soft)">'+integ.v.errors.map(esc).join('\n')+'</div>':'<div class="note ref"><b style="color:var(--good)">ไม่พบข้อผิดพลาด</b> ตรวจ '+integ.c.days+' วัน · '+integ.c.mistakes+' รายการข้อผิด · '+integ.c.mocks+' ผล Mock · ID ไม่ซ้ำ</div>')+(integ.v.warnings.length?'<div class="note basic small">'+integ.v.warnings.map(esc).join('\n')+'</div>':'')+(integ.v.dupMistakes||integ.v.dupMocks?'<button class="btn" data-act="bk-repair">ลบรายการซ้ำ</button>':'')+'</div>':'')+
    '<div class="card"><h3>Clear Data</h3><p class="small" style="margin:0">ลบคะแนน สมุดข้อผิด Flashcards และความคืบหน้าทั้งหมดในเครื่องนี้'+(store.cloud==='ok'?' และในบัญชี Claude':'')+' แนะนำให้ Export Backup ก่อน ระบบจะเก็บสำเนาก่อนลบไว้ 1 ชุดในเครื่องนี้ (กู้ได้ด้วยปุ่ม "ย้อนกลับ")</p>'+
    (bk.clearAsk?'<label class="small" for="bkClear">พิมพ์คำว่า <b>ลบ</b> เพื่อยืนยัน</label><input type="text" id="bkClear" autocomplete="off"><div class="grid2"><button class="btn" data-act="bk-clearno">ยกเลิก</button><button class="btn" style="border-color:var(--bad);color:var(--bad)" data-act="bk-clearyes">ลบข้อมูลทั้งหมด</button></div>':'<button class="btn" style="border-color:var(--bad);color:var(--bad)" data-act="bk-clearask">Clear Data</button>')+'</div>'+
-   '<div class="card small muted"><b>'+(IS_WEBAPP?'เว็บแอป':'Standalone')+'</b><p style="margin:0">'+(IS_WEBAPP?'ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น <b>ไม่ซิงก์ข้ามเครื่องอัตโนมัติ</b> ย้ายเครื่องด้วย Export แล้ว Import ที่เครื่องใหม่ · บน iPhone/iPad แอปที่เพิ่มลงหน้าจอหลักกับ Safari เก็บข้อมูล<b>แยกกัน</b> ให้ Import ไฟล์สำรองภายในแอปบนหน้าจอหลัก':'ไฟล์ <b>KP_Tutor_Standalone.html</b> เปิดได้ด้วยเบราว์เซอร์โดยไม่ต้องใช้ Claude ใช้ Import ไฟล์สำรองนี้เพื่อย้ายข้อมูลไป ข้อมูลไม่ซิงก์ข้ามเครื่องอัตโนมัติ ต้อง Export/Import เอง')+' ครู AI ใช้ได้เฉพาะใน Claude</p></div>'+
+   '<div class="card small muted"><b>'+(IS_WEBAPP?'เว็บแอป':'Standalone')+'</b><p style="margin:0">'+(IS_WEBAPP?'ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้ '+(window.KPSync&&KPSync.active()?'และซิงก์กับ Supabase ของคุณ':'<b>ยังไม่ได้ตั้งค่าซิงก์</b> (ตั้งได้ในหน้าตั้งค่า) หรือย้ายเครื่องด้วย Export แล้ว Import')+' · บน iPhone/iPad แอปที่เพิ่มลงหน้าจอหลักกับ Safari เก็บข้อมูล<b>แยกกัน</b> ให้ Import ไฟล์สำรองภายในแอปบนหน้าจอหลัก':'ไฟล์ <b>KP_Tutor_Standalone.html</b> เปิดได้ด้วยเบราว์เซอร์โดยไม่ต้องใช้ Claude ใช้ Import ไฟล์สำรองนี้เพื่อย้ายข้อมูลไป ข้อมูลไม่ซิงก์ข้ามเครื่องอัตโนมัติ ต้อง Export/Import เอง')+' ครู AI ใช้ได้เฉพาะใน Claude</p></div>'+
    '<p class="sync" id="syncTxt"></p>';
 }
 function confirmBox(p){ const m=bk.confirm; const cur=countRecords(S);

@@ -3,7 +3,7 @@
    - ไม่เก็บข้อมูลการเรียน (ข้อมูลอยู่ใน IndexedDB ของหน้าเว็บ SW ไม่แตะ)
    - เวอร์ชันใหม่: ติดตั้งรอไว้ (waiting) จนผู้ใช้กด "อัปเดต" ในแอป
    ไฟล์นี้สร้างจาก service-worker.tmpl.js ด้วย tools/build.py อย่าแก้ VERSION/FILES ด้วยมือ */
-const VERSION='1.3.0-de7f109c';
+const VERSION='1.4.0-75a739b3';
 const CACHE='kp-tutor-'+VERSION;
 const FILES=[
  "./",
@@ -13,6 +13,8 @@ const FILES=[
  "./css/fonts.css",
  "./css/style.css",
  "./js/pwa.js",
+ "./js/sync-config.js",
+ "./js/sync.js",
  "./js/content.js",
  "./js/extra.js",
  "./js/script.js",

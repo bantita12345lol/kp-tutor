@@ -6,15 +6,17 @@
 
 | | |
 |---|---|
-| เวอร์ชันแอป | 1.3.0 |
+| เวอร์ชันแอป | 1.4.0 |
 | Schema ข้อมูล | 2 (เดียวกับ Artifact และ Standalone v1.1–1.2 นำเข้าไฟล์สำรองเดิมได้ทันที) |
 | ที่เก็บข้อมูล | IndexedDB ในเบราว์เซอร์ (สำรองซ้ำใน LocalStorage) |
-| ซิงก์ข้ามเครื่อง | ไม่อัตโนมัติ ใช้ Export / Import JSON |
-| Backend | ไม่มี เว็บไซต์มีเฉพาะไฟล์แอป |
+| ซิงก์ข้ามเครื่อง | อัตโนมัติผ่าน Supabase ของคุณเอง (ตั้งค่าครั้งเดียว ดู [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md)) · ไม่ตั้งก็ใช้ Export / Import ได้ |
+| Backend | ไม่มีเซิร์ฟเวอร์ของแอป เว็บไซต์มีเฉพาะไฟล์แอป · ซิงก์ใช้ Supabase (Auth + ตารางเดียว + Row Level Security) |
 
 ## สิ่งที่มีในแอป
 
 ทุกฟังก์ชันของ Artifact v1.2.0 ยังอยู่ครบ: แบบประเมินพื้นฐาน, บทเรียน 38 บท, คลังข้อสอบพร้อมเฉลย A–H (อังกฤษ 80 · กฎหมาย 57 · คิดวิเคราะห์สร้างอัตโนมัติ), Learning / Exam Mode, Mock Exam จับเวลา, สมุดข้อผิดพร้อมนัดทบทวน, Flashcards, แผนการอ่านถึงวันสอบ, Dashboard ความแม่นยำรายวิชาเทียบเป้า, Backup & Restore Center
+
+เพิ่มใน v1.4.0: ซิงก์ข้ามเครื่องอัตโนมัติ (Supabase) ล็อกอินด้วยอีเมล สถานะซิงก์และเวลาซิงก์ล่าสุด คิวออฟไลน์ รวมข้อมูลเมื่อแก้สองเครื่อง ย้อนกลับก่อนรับข้อมูลจากคลาวด์ได้
 
 เพิ่มในเว็บแอป v1.3.0:
 - ติดตั้งลงหน้าจอหลัก (manifest + ไอคอน) เปิดแบบเต็มจอ
@@ -42,10 +44,12 @@ kp-tutor/
 │         script.js  (แอปหลัก: ที่เก็บข้อมูล Backup หน้าจอ)
 │         extra.js   (ค้นหา ตั้งค่า คู่มือ)
 │         pwa.js     (ลงทะเบียน Service Worker แจ้งอัปเดต ปุ่มติดตั้ง)
+│         sync.js    (ซิงก์ Supabase) · sync-config.js (URL + publishable key ถ้าต้องการใส่ให้ทุกเครื่อง)
+├── supabase/schema.sql  ตาราง + Row Level Security สำหรับซิงก์
 ├── icons/  icon-192.png · icon-512.png · icon-maskable-512.png · apple-touch-icon.png
 ├── assets/fonts/  Bai Jamjuree · IBM Plex Sans Thai · IBM Plex Mono (SIL OFL 1.1)
-├── docs/   TEST_REPORT.md · KP_Tutor_Backup_TEMPLATE.json
-└── tools/build.py
+├── docs/   TEST_REPORT.md · SUPABASE_SETUP.md · KP_Tutor_Backup_TEMPLATE.json
+└── tools/  build.py · e2e-test.js · sync-test.js · mock-supabase.js (ชุดทดสอบ)
 ```
 
 ไม่มีระบบ build ที่ต้องติดตั้ง ไฟล์ทั้งหมดเป็น HTML/CSS/JS ธรรมดา ทุก path เป็น relative (`./`) จึงใช้ได้ทั้งที่ `/kp-tutor/` และ root domain
@@ -101,27 +105,20 @@ Android Chrome: เปิดลิงก์ › เมนู ⋮ › **ติด
 
 ทดสอบในเครื่อง: `python3 -m http.server 8000` ในโฟลเดอร์นี้ แล้วเปิด http://localhost:8000/ (Service Worker ต้องใช้ http(s) เปิดแบบ file:// ใช้ได้แต่ไม่มีโหมดออฟไลน์)
 
-## Cloud Sync (ส่วนเสริม ยังไม่ได้เปิดใช้)
+## Cloud Sync (Supabase)
 
-ตอนนี้ใช้ Export/Import JSON เป็นทางซิงก์ เพราะไม่มี backend ถ้าต้องการซิงก์อัตโนมัติในอนาคต แนะนำ **Supabase** (มี free tier):
+ขั้นตอนตั้งค่าทีละขั้นภาษาไทย: **[docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md)** (สร้างโปรเจกต์ฟรี › รัน `supabase/schema.sql` › ใส่ Project URL + publishable/anon key ในหน้าตั้งค่า › สมัคร/ล็อกอินด้วยอีเมล)
 
-1. สร้างโปรเจกต์ Supabase › เปิด Auth แบบ Email (magic link)
-2. สร้างตาราง
-   ```sql
-   create table kp_state (
-     user_id uuid primary key references auth.users on delete cascade,
-     blob jsonb not null,         -- ข้อมูลเดียวกับ data ในไฟล์สำรอง
-     ts bigint not null,          -- S.ts เวลาแก้ล่าสุด
-     updated_at timestamptz default now()
-   );
-   alter table kp_state enable row level security;
-   create policy "own row" on kp_state for all
-     using (auth.uid() = user_id) with check (auth.uid() = user_id);
-   ```
-3. ใส่ในแอปได้เฉพาะ **Project URL และ anon (public) key** ห้ามใส่ `service_role` key ใน frontend เด็ดขาด ความปลอดภัยมาจาก Row Level Security ด้านบน
-4. วิธีผสาน: แอปมีโครงพร้อมแล้ว (`cloudPush` / `initCloud` ใน `js/script.js` ใช้กับบัญชี Claude) เปลี่ยนเป็นเรียก Supabase · ตอนเปิดแอปดึงแถวของผู้ใช้ ถ้า `ts` ในคลาวด์ใหม่กว่าให้ `mergeState()` แทนการเขียนทับ (ไม่เสียข้อมูลจากสองเครื่อง) · เมื่อออฟไลน์ให้ค้างไว้แล้วส่งเมื่อออนไลน์ (`online` event) · แสดง "Last synced" ในหน้า Backup Center
+หลักการ:
+- ใน frontend มีเฉพาะ Project URL และ publishable/anon key (เปิดเผยได้) แอปปฏิเสธ `service_role` / `sb_secret_` key อัตโนมัติ ความปลอดภัยมาจาก Row Level Security ใน `supabase/schema.sql`
+- 1 บัญชี = 1 แถว (`blob` = ข้อมูลทั้งหมดรูปแบบเดียวกับไฟล์สำรอง, `ts` = เวลาแก้ล่าสุด) ชุดข้อสอบที่ทำค้างไม่ซิงก์
+- ตัดสินฝั่งที่ใหม่กว่าจาก `ts` เทียบกับค่าที่จำไว้ตอนซิงก์ครั้งก่อน: แก้ฝั่งเดียว = ส่ง/รับ · แก้ทั้งสองฝั่ง = `mergeState()` แล้วส่ง
+- ก่อนเขียนข้อมูลจากคลาวด์ลงเครื่อง เก็บสำเนา `pre-sync` ไว้ 1 ชุด
+- ออฟไลน์/เซิร์ฟเวอร์ล่ม: ข้อมูลบันทึกในเครื่องตามปกติ สถานะ "รอซิงก์" แล้วส่งเมื่อออนไลน์
+- token ล็อกอินเก็บใน LocalStorage ของเครื่อง (ไม่เก็บรหัสผ่าน) ต่ออายุอัตโนมัติ
+- IndexedDB และ Export/Import JSON ทำงานเหมือนเดิมทุกอย่าง
 
-ยังไม่ได้ทำส่วนนี้ เพราะต้องมีบัญชี Supabase ของคุณเอง บอกได้เมื่อพร้อม
+Artifact ใน Claude ไม่ซิงก์กับ Supabase ให้ใช้เว็บแอปนี้เป็นตัวหลัก
 
 ## ส่วนเสริม AI (ไม่จำเป็น)
 

@@ -4,7 +4,7 @@
 import hashlib, json, os, re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES=['./','./index.html','./offline.html','./manifest.json','./css/fonts.css','./css/style.css',
-       './js/pwa.js','./js/content.js','./js/extra.js','./js/script.js']
+       './js/pwa.js','./js/sync-config.js','./js/sync.js','./js/content.js','./js/extra.js','./js/script.js']
 for d in ('icons','assets/fonts'):
     for f in sorted(os.listdir(os.path.join(ROOT,d))):
         if f.endswith(('.png','.woff2')): FILES.append('./'+d+'/'+f)
