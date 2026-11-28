@@ -21,7 +21,7 @@ const pct=(c,n)=>n?Math.round(c/n*100):0;
 const fmtT=sec=>{sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0');};
 
 /* ---------- state & storage (IndexedDB หลัก + LocalStorage สำรอง + บัญชี Claude เมื่อเปิดใน Claude) ---------- */
-const APP={id:'kp-civil-exam-tutor',name:'ครู ก.พ. ส่วนตัว',version:'1.4.0',schema:2};
+const APP={id:'kp-civil-exam-tutor',name:'ครู ก.พ. ส่วนตัว',version:'1.4.1',schema:2};
 const KEY='kp-tutor-v1', KEY_SET='kp-tutor-settings', IDB_NAME='kp-tutor', IDB_STORE='kv';
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
 /* เว็บแอป (PWA) = เปิดผ่าน http(s) นอก Claude */
