@@ -1,0 +1,7 @@
+# ห้าม commit ข้อมูลส่วนตัว: ไฟล์สำรองของผู้ใช้อยู่ในเครื่องเท่านั้น
+KP_Tutor_Backup_*.json
+KP_Tutor_Partial_*.json
+KP_Tutor_*.csv
+*.local.json
+.DS_Store
+node_modules/
