@@ -155,7 +155,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const sb=SITE+'/kp-tutor'; fs.appendFileSync(sb+'/css/style.css','\n/* update test */\n'); execSync('python3 tools/build.py',{cwd:sb});
  const chk=await p.evaluate(()=>PWA.check()); await p.waitForSelector('#updBar:not([hidden])',{timeout:10000});
  const preUpd=await cnt();
- await Promise.all([p.waitForEvent('load'),p.click('#updNow')]); await p.waitForSelector('#app .card'); await sleep(800);
+ await Promise.all([p.waitForEvent('load',{timeout:15000}).catch(()=>null),p.click('#updNow')]); /* ถ้าไม่โหลดใหม่ ข้อ 16 จะ FAIL แต่ชุดทดสอบทำต่อ */ await p.waitForSelector('#app .card'); await sleep(800);
  const v2=await p.evaluate(()=>new Promise(r=>{navigator.serviceWorker.addEventListener('message',e=>r(e.data.version),{once:true}); navigator.serviceWorker.controller.postMessage({type:'GET_VERSION'});}));
  const postUpd=await cnt(); const caches_=await p.evaluate(()=>caches.keys());
  rec('16. อัปเดตเวอร์ชัน: แถบแจ้งเวอร์ชันใหม่ → กดอัปเดต → โหลดไฟล์ชุดใหม่', v1!==v2&&caches_.length===1, v1+' → '+v2+' · '+chk+' · cache เหลือ '+caches_.length+' ชุด');

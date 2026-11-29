@@ -39,7 +39,7 @@ h1{font-size:1.45rem}h2{font-size:1.18rem}h3{font-size:1.02rem}
 .cd span{display:block;font-size:.72rem;color:var(--ink2)}
 main{max-width:720px;margin:0 auto;padding-block:16px 110px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--sheet);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-.nav-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .nav button{background:none;border:0;padding:9px 2px 8px;font-size:.78rem;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:2px}
 .nav button svg{width:22px;height:22px}
 .nav button[aria-current="page"]{color:var(--accent);font-weight:600}
@@ -176,3 +176,30 @@ details.card>summary{list-style-position:inside;min-height:28px}
 input[type=email],input[type=password],input[type=url]{width:100%;font:inherit;font-size:16px;min-height:44px;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .linkbtn{border:0;background:none;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
 .syncst[data-st="error"],.syncst[data-st="auth"]{color:var(--bad);font-weight:600}.syncst[data-st="pending"],.syncst[data-st="syncing"]{color:var(--pencil)}
+
+/* ===== YouTube Learning Tracker ===== */
+.yttabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;scrollbar-width:thin}
+.yttabs .chip{flex:none}
+.ytv{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--soft);min-width:0}
+.ytth{position:relative;display:block;padding:0;border:0;background:var(--soft);border-radius:8px;overflow:hidden;aspect-ratio:16/9;align-self:start}
+.ytth img{width:100%;height:100%;object-fit:cover;display:block}
+.ytdur{position:absolute;right:4px;bottom:6px;background:rgba(0,0,0,.78);color:#fff;font-size:.72rem;padding:0 5px;border-radius:4px}
+.ytpos{position:absolute;left:0;bottom:0;height:3px;background:#e0322b}
+.ytmeta{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ytt{font-weight:600;text-align:left;overflow-wrap:anywhere}
+.linkbtn{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:2px;font:inherit;cursor:pointer;text-align:left}
+.ytt.linkbtn{color:var(--ink);text-decoration:none}
+.ytfilter{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ytfilter input{grid-column:1/-1}
+select,input[type=date],input[type=time],input[type=number],input[type=password],input[type=search]{width:100%;font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+.ytch{display:flex;flex-direction:column;gap:10px;padding:12px 0;border-bottom:1px solid var(--soft)}
+.ytbanner{width:100%;aspect-ratio:6/1;object-fit:cover;border-radius:8px}
+.ytav{width:48px;height:48px;border-radius:50%;flex:none;object-fit:cover}
+.ytav.ph{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--f-display);font-weight:700;font-size:1.2rem}
+.ytdock{max-width:720px;margin:16px auto 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ytframe{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+.ytframe iframe,.ytframe>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.grid3.ytstats{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.yttask{flex-wrap:wrap;gap:6px 10px}.yttask>.num{flex-basis:100%}.yttask .t{flex:1 1 60%}
+@media (max-width:420px){.ytv{grid-template-columns:112px 1fr;gap:10px}.ytv .btn.small{padding:7px 10px}}
+@media (min-width:900px){.ytdock{max-width:840px}}
