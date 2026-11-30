@@ -21,14 +21,14 @@ const pct=(c,n)=>n?Math.round(c/n*100):0;
 const fmtT=sec=>{sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0');};
 
 /* ---------- state & storage (IndexedDB หลัก + LocalStorage สำรอง + บัญชี Claude เมื่อเปิดใน Claude) ---------- */
-const APP={id:'kp-civil-exam-tutor',name:'ครู ก.พ. ส่วนตัว',version:'1.6.0',schema:2};
+const APP={id:'kp-civil-exam-tutor',name:'ครู ก.พ. ส่วนตัว',version:'1.7.0',schema:2};
 const KEY='kp-tutor-v1', KEY_SET='kp-tutor-settings', IDB_NAME='kp-tutor', IDB_STORE='kv';
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
 /* เว็บแอป (PWA) = เปิดผ่าน http(s) นอก Claude */
 const IS_WEBAPP=!IN_CLAUDE&&/^https?:$/.test(location.protocol);
 const IS_STANDALONE=()=>{ try{ return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true; }catch(e){ return false; } };
 const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
-function blank(){return {v:2,ts:0,profile:null,mode:'learn',days:{},topics:{},seen:{},ls:{},lessons:{},mistakes:[],cards:{},mocks:[],daily:null,cur:null,diag:null,yt:Tube.blank(),
+function blank(){return {v:2,ts:0,profile:null,mode:'learn',days:{},topics:{},seen:{},ls:{},lessons:{},mistakes:[],cards:{},mocks:[],daily:null,cur:null,diag:null,yt:Tube.blank(),sk:Skill.blank(),
   meta:{created:new Date().toISOString(),lastBackup:null,answersAtBackup:0,device:uid()}};}
 /* migrate: เติมฟิลด์ที่ขาด ไม่ลบข้อมูลเดิม */
 function migrate(o){
@@ -40,6 +40,7 @@ function migrate(o){
   s.mocks.forEach(m=>{ if(!m.uid) m.uid='k-'+(m.d||'')+'-'+uid(); });
   if(s.mode!=='exam') s.mode='learn';
   s.yt=Tube.migrate(s.yt);
+  s.sk=Skill.migrate(s.sk);
   s.v=APP.schema; return s;
 }
 const store={idb:null,idbOk:null,lsOk:null,status:'idle',last:null,err:'',lastStr:'',cloud:'off',cloudLast:null};
@@ -96,10 +97,10 @@ function storageLine(){ const loc=store.idbOk?'IndexedDB':store.lsOk?'LocalStora
 
 /* ---------- Backup / Import / Integrity ---------- */
 function countRecords(s){ let answers=0; for(const d of Object.values(s.days||{})) for(const v of Object.values(d||{})) answers+=(v&&v[0])||0;
-  return {answers,days:Object.keys(s.days||{}).length,mistakes:(s.mistakes||[]).length,mocks:(s.mocks||[]).length,flashcards:Object.keys(s.cards||{}).length,lessons:Object.keys(s.lessons||{}).length,topics:Object.keys(s.topics||{}).length,questionsSeen:Object.keys(s.seen||{}).length,videos:Tube.count(s.yt)}; }
+  return {answers,days:Object.keys(s.days||{}).length,mistakes:(s.mistakes||[]).length,mocks:(s.mocks||[]).length,flashcards:Object.keys(s.cards||{}).length,lessons:Object.keys(s.lessons||{}).length,topics:Object.keys(s.topics||{}).length,questionsSeen:Object.keys(s.seen||{}).length,videos:Tube.count(s.yt),skillLoops:Skill.count(s.sk)}; }
 function fnv(str){ let h=0x811c9dc5; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,0x01000193); } return (h>>>0).toString(16).padStart(8,'0'); }
-const DATA_KEYS=['days','topics','seen','ls','lessons','mistakes','cards','mocks','diag','daily','cur','yt'];
-const SCOPES={mistakes:{label:'สมุดข้อผิด',keys:['mistakes']},mocks:{label:'ผล Mock Exam',keys:['mocks']},cards:{label:'Flashcards',keys:['cards']},progress:{label:'สถิติและความคืบหน้า',keys:['days','topics','seen','ls','lessons','diag']},yt:{label:'YouTube Learning Tracker',keys:['yt']}};
+const DATA_KEYS=['days','topics','seen','ls','lessons','mistakes','cards','mocks','diag','daily','cur','yt','sk'];
+const SCOPES={mistakes:{label:'สมุดข้อผิด',keys:['mistakes']},mocks:{label:'ผล Mock Exam',keys:['mocks']},cards:{label:'Flashcards',keys:['cards']},progress:{label:'สถิติและความคืบหน้า',keys:['days','topics','seen','ls','lessons','diag']},yt:{label:'YouTube Learning Tracker',keys:['yt']},sk:{label:'ฝึกทักษะการเรียน (Learning Loop)',keys:['sk']}};
 function makeBackup(scope){ const keys=scope&&SCOPES[scope]?SCOPES[scope].keys:DATA_KEYS; const data={}; keys.forEach(k=>data[k]=S[k]); const dstr=JSON.stringify(data);
   return {app:APP.id,appName:APP.name,appVersion:APP.version,schemaVersion:APP.schema,backupDate:new Date().toISOString(),...(scope&&SCOPES[scope]?{scope:[scope],scopeNote:'ไฟล์นี้มีเฉพาะ '+SCOPES[scope].label+' ใช้ได้เฉพาะ Merge ห้ามใช้ Replace All'}:{}),
     data,settings:{mode:S.mode,profile:S.profile},
@@ -130,6 +131,7 @@ function validateState(s){ const errors=[],warnings=[]; const isArr2=v=>Array.is
   const ids=new Set(); let dup=0; s.mistakes.forEach(m=>{ if(!m||typeof m.id!=='string'){errors.push('รายการสมุดข้อผิดไม่สมบูรณ์');return;} if(ids.has(m.uid)) dup++; ids.add(m.uid); if(!getQSafe(m.id)) warnings.push('สมุดข้อผิดอ้างถึงข้อที่ไม่มีในคลังปัจจุบัน: '+m.id); });
   if(dup) warnings.push('พบรายการซ้ำในสมุดข้อผิด '+dup+' รายการ');
   { const y=Tube.validate(s.yt); errors.push(...y.errors); warnings.push(...y.warnings); }
+  { const k=Skill.validate(s.sk); errors.push(...k.errors); warnings.push(...k.warnings); }
   const mk=new Set(); let mdup=0; s.mocks.forEach(m=>{ if(mk.has(m.uid)) mdup++; mk.add(m.uid); }); if(mdup) warnings.push('พบผล Mock ซ้ำ '+mdup+' รายการ');
   return {errors:errors.slice(0,20),warnings:warnings.slice(0,20),dupMistakes:dup,dupMocks:mdup}; }
 function getQSafe(id){ try{ return getQ(id); }catch(e){ return null; } }
@@ -145,6 +147,7 @@ function mergeState(a,b){
   const mk=new Set(o.mocks.map(m=>m.uid)); b.mocks.forEach(m=>{ if(mk.has(m.uid)) rep.mocksSame++; else { o.mocks.push(m); mk.add(m.uid); rep.mocksAdded++; } }); o.mocks.sort((p,q)=>(p.d||'').localeCompare(q.d||''));
   if(!o.profile&&b.profile) o.profile=b.profile;
   o.yt=Tube.merge(o.yt,b.yt);
+  o.sk=Skill.merge(o.sk,b.sk);
   if(b.diag&&(!o.diag||(b.diag.d||'')>(o.diag.d||''))) o.diag=b.diag;
   o.meta.lastBackup=[o.meta.lastBackup,b.meta.lastBackup].filter(Boolean).sort().pop()||null;
   return {state:migrate(o),rep}; }
@@ -245,7 +248,7 @@ function record(q,choice,ms,ctx){
 
 /* ---------- sessions ---------- */
 function startSession(o){ /* o:{kind,title,ids,mode,limit,lesson} */
-  S.cur={kind:o.kind,title:o.title,ids:o.ids,mode:o.mode||S.mode,i:0,ans:{},t0:Date.now(),qt0:Date.now(),limit:o.limit||0,lesson:o.lesson||null,sub:o.sub||null,done:false,confirm:false,ai:{}};
+  S.cur={kind:o.kind,title:o.title,ids:o.ids,mode:o.mode||S.mode,i:0,ans:{},t0:Date.now(),qt0:Date.now(),limit:o.limit||0,lesson:o.lesson||null,sub:o.sub||null,skid:o.skid||null,done:false,confirm:false,ai:{}};
   if(S.cur.mode==='exam'&&!S.cur.limit) S.cur.limit=S.cur.ids.length*SEC_PER_Q;
   save(); go('quiz');
 }
@@ -269,6 +272,7 @@ function finish(){ const c=S.cur; if(!c) return;
   if(c.kind==='daily'&&S.daily&&c.sub) S.daily.done[c.sub]=[by[c.sub][0],by[c.sub][1]];
   if(c.kind==='lesson'&&c.lesson){ const tot=c.ids.length, ok=Object.values(c.ans).filter(a=>a.ok).length; const L=S.lessons[c.lesson]||(S.lessons[c.lesson]={}); L.best=Math.max(L.best||0,pct(ok,tot)); L.last=todayStr(); }
   Tube.onSessionDone(c);
+  Skill.onSessionDone(c);
   if(c.kind==='diag'){ S.diag={d:todayStr(),ana:pct(by.ana[0],by.ana[1]),eng:pct(by.eng[0],by.eng[1]),law:pct(by.law[0],by.law[1])}; }
   save(); go('result');
 }
@@ -332,15 +336,15 @@ function wrongSummary(q,picked){ const x=q.x; const L=LMAP[q.l];
 
 /* ---------- views ---------- */
 let view='home', viewArg=null;
-const HASH_VIEWS=['home','learn','practice','review','plan','yt','backup','search','settings','help'];
+const HASH_VIEWS=['home','learn','practice','review','plan','yt','skill','backup','search','settings','help'];
 const NAV=[['home','วันนี้','M3 12l9-8 9 8M5 10v10h14V10'],['learn','บทเรียน','M4 5h7v15H4zM13 5h7v15h-7z'],['practice','ทำข้อสอบ','M5 4h14v16H5zM8 8h8M8 12h8M8 16h5'],['review','ทบทวน','M4 12a8 8 0 1 0 3-6.3M4 4v5h5'],['yt','คลิป','M3 6h18v12H3zM10 9.5v5l4.5-2.5z'],['plan','แผน','M4 6h16M4 12h16M4 18h10']];
 function go(v,arg){ view=v; viewArg=arg==null?null:arg; try{ if(HASH_VIEWS.includes(v)) history.replaceState(null,'','#'+v); }catch(e){} render(); window.scrollTo(0,0); }
-function renderNav(){ $('#nav').innerHTML=NAV.map(([k,l,p])=>'<button data-nav="'+k+'" '+(view===k||(k==='learn'&&view==='lesson')||(k==='practice'&&(view==='quiz'||view==='result'))||(k==='review'&&view==='cards')||(k==='yt'&&view==='ytv')||(k==='plan'&&['backup','settings','help'].includes(view))?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>'+l+'</button>').join(''); }
+function renderNav(){ $('#nav').innerHTML=NAV.map(([k,l,p])=>'<button data-nav="'+k+'" '+(view===k||(k==='learn'&&['lesson','skill','skl'].includes(view))||(k==='practice'&&(view==='quiz'||view==='result'))||(k==='review'&&view==='cards')||(k==='yt'&&view==='ytv')||(k==='plan'&&['backup','settings','help'].includes(view))?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>'+l+'</button>').join(''); }
 function render(){
   const left=dayDiff(todayStr(),EXAM_START); $('#cdDays').textContent=left>0?left:(left>-3?'วันสอบ':'—');
   renderNav(); document.querySelectorAll('.hbtn').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===view?'page':'false')); const app=$('#app');
   if(!S.profile&&!['quiz','result','backup','settings','help'].includes(view)){ app.innerHTML=vOnboard(); paintSave(); return; }
-  const V={search:vSearch,settings:vSettings,help:vHelp,backup:vBackup,home:vHome,learn:vLearn,lesson:vLesson,practice:vPractice,quiz:vQuiz,result:vResult,review:vReview,cards:vCards,plan:vPlan,yt:Tube.view,ytv:Tube.video}[view]||vHome;
+  const V={search:vSearch,settings:vSettings,help:vHelp,backup:vBackup,home:vHome,learn:vLearn,lesson:vLesson,practice:vPractice,quiz:vQuiz,result:vResult,review:vReview,cards:vCards,plan:vPlan,yt:Tube.view,ytv:Tube.video,skill:Skill.view,skl:Skill.loop}[view]||vHome;
   app.innerHTML=V(); paintSync(); paintSave(); if(view==='settings') paintQuota(); if(view==='quiz') startTick(); Tube.afterRender();
 }
 
@@ -377,7 +381,7 @@ function vHome(){
    '<div class="grid3"><div class="stat"><b>'+dn+'<small class="muted" style="font-size:.8rem"> / '+(ph.q||60)+'</small></b><span>ข้อวันนี้</span></div><div class="stat"><b>'+(dn?pct(dc,dn)+'%':'—')+'</b><span>แม่นยำวันนี้</span></div><div class="stat"><b>'+T.n.toLocaleString()+'</b><span>สะสม (เป้า 5,000–6,000)</span></div></div>'+
    dashCard(T)+
    (weak.length?'<div class="card"><h3>หัวข้อที่อ่อนที่สุดตอนนี้</h3><div class="list">'+weak.map(w=>'<div class="li"><span class="pill '+w.s+'">'+SUBJ[w.s]+'</span><div class="t"><b>'+esc(w.t)+'</b><span>ถูก '+w.c+'/'+w.n+' ข้อ</span></div><span class="num">'+w.p+'%</span></div>').join('')+'</div></div>':'')+
-   recCard()+(S.yt.videos.length?Tube.planCard():'')+
+   Skill.homeCard()+recCard()+(S.yt.videos.length?Tube.planCard():'')+
    '<p class="sync" id="syncTxt"></p>';
 }
 const fmtH=h=>{const m=Math.round(h*60);return (m>=60?Math.floor(m/60)+' ชม. ':'')+(m%60?m%60+' นาที':'');};
@@ -413,7 +417,8 @@ function vLearn(){
   const p=S.profile;
   const engNote=['เริ่มจากศูนย์: ทำระดับ 1 ทีละบท ผ่านแบบฝึก 70% แล้วค่อยไปบทถัดไป','รู้ศัพท์บ้าง: ทบทวนระดับ 1 เร็ว ๆ แล้วเน้น Grammar ระดับ 2','พออ่านได้: ระดับ 1 นับว่าผ่าน เริ่มที่ Grammar และ Reading จับเวลา'][p.eng];
   const lawNote=['ยังไม่เคยเรียน: อ่านบทกฎหมายตามลำดับ เริ่มจากรัฐธรรมนูญ → ระเบียบบริหารฯ','จำมาตราไม่ได้: ใช้ Flashcards กฎหมายทุกวัน และอ่านส่วน "จุดหลอก" ของแต่ละบท','ทำโจทย์ผิดบ่อย: เน้นโจทย์สถานการณ์ และบันทึกสาเหตุทุกข้อที่ผิด'][p.law];
-  return '<div class="card"><h2>บทเรียนจากศูนย์</h2><p class="small muted" style="margin:0">จุดเขียว = ผ่านแล้ว (แบบฝึก ≥ 70%) · จุดทอง = เริ่มฝึกแล้ว · ระบบจัดข้อสอบรายวันจากบทที่ปลดล็อกแล้วก่อน</p>'+(S.diag?'<p class="small" style="margin:0">ผลวัดพื้นฐาน ('+thDate(S.diag.d)+'): อังกฤษ '+S.diag.eng+'% · กฎหมาย '+S.diag.law+'% · คิดวิเคราะห์ '+S.diag.ana+'%</p>':'<button class="btn" data-act="diag">ทำแบบวัดพื้นฐาน 14 ข้อ</button>')+'</div>'+
+  return '<button class="card li" data-nav="skill" style="text-align:left"><div class="t"><b>ฝึกทักษะการเรียน (Learning Loop)</b><span>เรียน → ทวนจำ → อธิบาย → ฝึก → จำลองสอบ → สะท้อนผล · ถึงนัดทวนจำ '+S.sk.loops.filter(L=>L.next&&L.next<=todayStr()).length+' หัวข้อ</span></div><span class="muted">›</span></button>'+
+   '<div class="card"><h2>บทเรียนจากศูนย์</h2><p class="small muted" style="margin:0">จุดเขียว = ผ่านแล้ว (แบบฝึก ≥ 70%) · จุดทอง = เริ่มฝึกแล้ว · ระบบจัดข้อสอบรายวันจากบทที่ปลดล็อกแล้วก่อน</p>'+(S.diag?'<p class="small" style="margin:0">ผลวัดพื้นฐาน ('+thDate(S.diag.d)+'): อังกฤษ '+S.diag.eng+'% · กฎหมาย '+S.diag.law+'% · คิดวิเคราะห์ '+S.diag.ana+'%</p>':'<button class="btn" data-act="diag">ทำแบบวัดพื้นฐาน 14 ข้อ</button>')+'</div>'+
    sec('eng','ภาษาอังกฤษ ระดับ 1–5',engNote)+sec('law','กฎหมายและจริยธรรม',lawNote)+sec('ana','คิดวิเคราะห์ (รักษาคะแนน)','')+
    '<div class="card small muted"><b>ขอบเขตที่มีในตอนนี้</b><p style="margin:0">ครอบคลุมหัวข้อที่ออกบ่อยและตรวจเฉลยแล้ว ตอนนี้มี Future, Past Continuous, Modals, Comparison, Relative Clauses, Question Tags, Reported Speech และ Phrasal Verbs แล้ว ที่ยังไม่มีคือ Parallel Structure, Idioms และมิติสัมพันธ์ ขอให้ครูเพิ่มทีละหัวข้อได้ ครูจะเพิ่มเฉพาะเนื้อหาที่ตรวจได้</p></div>';
 }
@@ -442,7 +447,7 @@ function vLesson(){
    '<div class="card lesson"><div class="row"><span class="pill '+l.subj+'">'+SUBJ[l.subj]+'</span>'+(l.lv?'<span class="pill">ระดับ '+l.lv+'</span>':'')+'</div><h1>'+esc(l.title)+'</h1><p class="muted" style="margin:0">'+esc(l.th)+'</p>'+
    (pre.length?'<div class="note basic small">ครูแนะนำให้ผ่านบทนี้ก่อน: '+pre.map(p=>'<button class="btn ghost small" data-act="lesson" data-id="'+p.id+'">'+esc(p.title)+'</button>').join(' ')+'</div>':'')+
    body+'<button class="btn pri block" data-act="lessonq" data-id="'+l.id+'">ทำแบบฝึกหัดท้ายบท</button></div>'+
-   Tube.lessonCard(l.id)+(sampleFn?'<div class="card"><h3>ถามครู AI เรื่องบทนี้</h3><p class="small muted" style="margin:0">ถามส่วนที่ยังไม่เข้าใจ ครูจะอธิบายด้วยภาษาง่าย ๆ คำตอบจาก AI ใช้ประกอบการเรียน ตรวจกับบทเรียนเสมอ'+(l.subj==='law'?' และจะไม่อ้างมาตรานอกตารางด้านบน':'')+'</p><textarea id="askBox" rows="2" placeholder="เช่น ทำไม does ต้องตามด้วยกริยาไม่เติม s"></textarea><button class="btn" data-act="asklesson" data-id="'+l.id+'">ถามครู</button><div class="note ai" id="askOut" hidden></div></div>':'');
+   Skill.lessonCard(l.id)+Tube.lessonCard(l.id)+(sampleFn?'<div class="card"><h3>ถามครู AI เรื่องบทนี้</h3><p class="small muted" style="margin:0">ถามส่วนที่ยังไม่เข้าใจ ครูจะอธิบายด้วยภาษาง่าย ๆ คำตอบจาก AI ใช้ประกอบการเรียน ตรวจกับบทเรียนเสมอ'+(l.subj==='law'?' และจะไม่อ้างมาตรานอกตารางด้านบน':'')+'</p><textarea id="askBox" rows="2" placeholder="เช่น ทำไม does ต้องตามด้วยกริยาไม่เติม s"></textarea><button class="btn" data-act="asklesson" data-id="'+l.id+'">ถามครู</button><div class="note ai" id="askOut" hidden></div></div>':'');
 }
 function lessonSession(id){ const l=LMAP[id]; let ids;
   if(LESSON_GEN[id]){ ids=[]; for(let i=0;i<8;i++){ const k=LESSON_GEN[id][i%LESSON_GEN[id].length]; ids.push('g:'+k+':'+newSeed()+':'+(i<3?'A':i<6?'B':'C')); } }
@@ -510,7 +515,7 @@ function vResult(){
   const weak=Object.entries(tps).map(([k,v])=>({k,n:v[0],c:v[1],p:pct(v[1],v[0])})).filter(x=>x.p<80).sort((a,b)=>a.p-b.p).slice(0,6);
   const wrong=c.ids.map((id,i)=>({id,i,a:c.ans[i]})).filter(x=>!x.a||!x.a.ok);
   const secs=Math.round(((c.t1||Date.now())-c.t0)/1000);
-  return Tube.resultCard(c)+'<div class="card"><span class="pill">'+esc(c.title)+'</span><h1><span class="num">'+ok+'/'+tot+'</span> · '+P+'%</h1><div class="row"><span class="pill '+b[1]+'">'+b[0]+'</span><span class="small muted">ใช้เวลา '+fmtT(secs)+' · เฉลี่ย '+Math.round(secs/tot)+' วินาที/ข้อ'+(c.twin?' · รวมข้อคล้ายกันที่เพิ่ม '+c.twin+' ข้อ':'')+'</span></div>'+
+  return Skill.resultCard(c)+Tube.resultCard(c)+'<div class="card"><span class="pill">'+esc(c.title)+'</span><h1><span class="num">'+ok+'/'+tot+'</span> · '+P+'%</h1><div class="row"><span class="pill '+b[1]+'">'+b[0]+'</span><span class="small muted">ใช้เวลา '+fmtT(secs)+' · เฉลี่ย '+Math.round(secs/tot)+' วินาที/ข้อ'+(c.twin?' · รวมข้อคล้ายกันที่เพิ่ม '+c.twin+' ข้อ':'')+'</span></div>'+
    ['ana','eng','law'].filter(s=>by[s][1]).map(s=>{const p=pct(by[s][0],by[s][1]);return '<div class="subjrow"><span>'+SUBJ[s]+'</span><div class="bar"><i style="width:'+p+'%;background:var(--'+s+')"></i><span class="tgt" style="left:'+TARGETS[s]+'%"></span></div><span class="num">'+p+'%</span></div><div class="small muted" style="margin:-6px 0 0 8.2em">'+by[s][0]+'/'+by[s][1]+' · เป้า '+TARGETS[s]+'% '+(p>=TARGETS[s]?'✓ ผ่านเป้า':'· ยังต่ำกว่าเป้า '+(TARGETS[s]-p)+'%')+'</div>';}).join('')+
    (c.kind==='diag'?'<div class="note basic">ครูใช้ผลนี้จัดลำดับบทเรียนให้แล้ว ไปที่แท็บ "บทเรียน" เพื่อเริ่มบทแรกที่แนะนำ</div>':'')+
    '<div class="grid2"><button class="btn" data-nav="home">กลับหน้าวันนี้</button><button class="btn pri" data-nav="'+(wrong.length?'review':'practice')+'">'+(wrong.length?'ไปสมุดข้อผิด':'ทำชุดต่อไป')+'</button></div></div>'+
@@ -574,6 +579,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
   if(d.nav){ go(d.nav); return; }
   if(d.yt){ Tube.click(b,d); return; }
+  if(d.sk){ Skill.click(b,d); return; }
   if(d.ob!=null){ ob[d.ob]=+d.v; render(); return; }
   if(d.mode){ S.mode=d.mode; save(); render(); return; }
   if(d.ans!=null){ answer(+d.ans); return; }
@@ -637,7 +643,7 @@ function vBackup(){
      (p.info?'<p class="small muted" style="margin:0">สำรองเมื่อ '+esc(p.info.date?new Date(p.info.date).toLocaleString('th-TH'):'ไม่ทราบ')+' · แอปเวอร์ชัน '+esc(p.info.version)+' · schema '+esc(p.info.schema)+(p.info.source?' · จาก '+esc(p.info.source):'')+'</p>':'')+
      (p.errors.length?'<div class="note" style="background:var(--bad-soft)"><b>ใช้ไฟล์นี้ไม่ได้</b>\n'+p.errors.map(esc).join('\n')+'</div>':'<div class="note ref"><b style="color:var(--good)">ไฟล์ถูกต้อง</b> โครงสร้างผ่านการตรวจ</div>')+
      (p.warnings.length?'<div class="note basic small">'+p.warnings.map(esc).join('\n')+'</div>':'')+
-     (p.counts?'<div class="tblw"><table><tr><th>รายการ</th><th>ข้อมูลปัจจุบัน</th><th>ในไฟล์</th></tr>'+cmpRow('คำตอบที่บันทึก',cur.answers,p.counts.answers)+cmpRow('วันที่มีสถิติ',cur.days,p.counts.days)+cmpRow('สมุดข้อผิด',cur.mistakes,p.counts.mistakes)+cmpRow('ผล Mock',cur.mocks,p.counts.mocks)+cmpRow('Flashcards',cur.flashcards,p.counts.flashcards)+cmpRow('บทเรียน',cur.lessons,p.counts.lessons)+cmpRow('คลิป YouTube',cur.videos||0,p.counts.videos||0)+'</table></div>':'')+
+     (p.counts?'<div class="tblw"><table><tr><th>รายการ</th><th>ข้อมูลปัจจุบัน</th><th>ในไฟล์</th></tr>'+cmpRow('คำตอบที่บันทึก',cur.answers,p.counts.answers)+cmpRow('วันที่มีสถิติ',cur.days,p.counts.days)+cmpRow('สมุดข้อผิด',cur.mistakes,p.counts.mistakes)+cmpRow('ผล Mock',cur.mocks,p.counts.mocks)+cmpRow('Flashcards',cur.flashcards,p.counts.flashcards)+cmpRow('บทเรียน',cur.lessons,p.counts.lessons)+cmpRow('คลิป YouTube',cur.videos||0,p.counts.videos||0)+cmpRow('หัวข้อฝึกทักษะ',cur.skillLoops||0,p.counts.skillLoops||0)+'</table></div>':'')+
      (p.ok&&bk.mode!=='validate'?(bk.confirm?confirmBox(p):'<div class="grid2">'+(bk.mode!=='merge'&&!p.partial?'<button class="btn" data-act="bk-ask" data-m="replace">Replace All (แทนที่ทั้งหมด)</button>':'')+(bk.mode!=='replace'?'<button class="btn pri" data-act="bk-ask" data-m="merge">Merge (รวมข้อมูล)</button>':'')+'</div>'):'')+
      '<button class="btn ghost small" data-act="bk-cancel">ปิด</button></div>'; }
   const integ=bk.integ;
@@ -645,7 +651,7 @@ function vBackup(){
    '<div class="card"><h2>Backup &amp; Restore Center</h2><div class="tblw"><table>'+
    '<tr><td>1. Last Backup</td><td>'+(S.meta.lastBackup?esc(new Date(S.meta.lastBackup).toLocaleString('th-TH')):'ยังไม่เคย')+'</td></tr>'+
    '<tr><td>2. Backup Status</td><td><span class="pill '+st[1]+'">'+st[0]+'</span></td></tr>'+
-   '<tr><td>3. Total Records</td><td class="small">คำตอบ '+c.answers+' · วันที่มีสถิติ '+c.days+' · สมุดข้อผิด '+c.mistakes+' · Mock '+c.mocks+' · Flashcards '+c.flashcards+' · บทเรียน '+c.lessons+'</td></tr>'+
+   '<tr><td>3. Total Records</td><td class="small">คำตอบ '+c.answers+' · วันที่มีสถิติ '+c.days+' · สมุดข้อผิด '+c.mistakes+' · Mock '+c.mocks+' · Flashcards '+c.flashcards+' · บทเรียน '+c.lessons+' · คลิป '+(c.videos||0)+' · หัวข้อฝึกทักษะ '+(c.skillLoops||0)+'</td></tr>'+
    '<tr><td>4. Storage Status</td><td class="small">IndexedDB: '+(store.idbOk?'<span class="pill ok">ใช้งานได้</span>':'<span class="pill bad">ใช้ไม่ได้</span>')+' · LocalStorage: '+(store.lsOk?'<span class="pill ok">ใช้งานได้</span>':store.lsOk===false?'<span class="pill bad">ใช้ไม่ได้</span>':'<span class="pill">ยังไม่ได้ทดสอบ</span>')+'<br>สถานะบันทึก: <b id="saveSt2">'+esc(document.getElementById('saveSt')?document.getElementById('saveSt').textContent:'')+'</b>'+(store.err?'<br><span style="color:var(--bad)">'+esc(store.err)+'</span>':'')+
      (window.KPSync&&!IN_CLAUDE?'<br>'+esc(KPSync.line())+' <button class="linkbtn" data-nav="settings">ตั้งค่า</button>':'')+'<br>บัญชี Claude: '+(store.cloud==='ok'?'สำรองอยู่ด้วย (เฉพาะเมื่อเปิดใน Claude)':store.cloud==='error'?'เชื่อมต่อไม่สำเร็จ':IN_CLAUDE?'ไม่ได้เชื่อมต่อ':'ไม่มี (เวอร์ชัน Standalone ไม่ซิงก์ข้ามเครื่อง)')+(bk.persist!=null?'<br>ขอเก็บถาวร: '+(bk.persist?'เบราว์เซอร์อนุญาต':'เบราว์เซอร์ไม่อนุญาต'):'')+'</td></tr>'+
    '<tr><td>5. Application Version</td><td class="num">'+APP.version+'</td></tr><tr><td>6. Schema Version</td><td class="num">'+APP.schema+'</td></tr></table></div>'+

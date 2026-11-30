@@ -203,3 +203,15 @@ select,input[type=date],input[type=time],input[type=number],input[type=password]
 .yttask{flex-wrap:wrap;gap:6px 10px}.yttask>.num{flex-basis:100%}.yttask .t{flex:1 1 60%}
 @media (max-width:420px){.ytv{grid-template-columns:112px 1fr;gap:10px}.ytv .btn.small{padding:7px 10px}}
 @media (min-width:900px){.ytdock{max-width:840px}}
+/* Learning Loop (v1.7.0) */
+.skloop{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:4px 0}
+.skstep{display:inline-flex;flex-direction:column;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--accent-soft);line-height:1.2;min-width:0}
+.skstep b{font-size:.82rem}.skstep small{font-size:.68rem;color:var(--ink2)}
+.skarr{color:var(--ink2);font-size:.9rem}
+.skmeter{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px;max-width:260px}
+.skmeter i{height:6px;border-radius:3px;background:var(--soft)}
+.skmeter i.on{background:var(--good)}
+.skrow{align-items:center}.skrow .t{min-width:0}
+.sktabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.sktabs .chip{flex:none}
+button.card.li{width:100%;display:flex;gap:10px;align-items:center;font:inherit;color:inherit;cursor:pointer}

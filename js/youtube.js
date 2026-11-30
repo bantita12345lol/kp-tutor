@@ -1,4 +1,4 @@
-/* ===== YouTube Learning Tracker (v1.6.0) =====
+/* ===== YouTube Learning Tracker (v1.6.0, ใช้ร่วมกับ Learning Loop v1.7.0) =====
    เมนูในแอปเดิม ข้อมูลอยู่ใน S.yt จึงไปกับ Backup / Export / Import / ซิงก์ Supabase เหมือนข้อมูลอื่น
    ข้อจำกัดที่บอกผู้ใช้ตรง ๆ:
    - ระบบตรวจไม่ได้ว่าดูคลิปในแอป YouTube หรือเว็บ YouTube ไปแล้ว นับได้เฉพาะเวลาที่เล่นในเครื่องเล่นของแอปนี้ หรือจับเวลาเอง
@@ -309,7 +309,7 @@ const Tube=(function(){
       '<div class="row" style="gap:6px">'+(v.status!=='rewatch'?B('torw',v.u,'ย้ายไปดูซ้ำ'):B('rwdone',v.u,'บันทึกว่าดูซ้ำแล้ว 1 รอบ')+B('gotit',v.u,'เข้าใจแล้ว','pri'))+'</div>'+(ui.rw===v.u?rwForm(v):'')+'</div>';
     return '<button class="btn ghost" data-nav="yt" style="align-self:flex-start">‹ YouTube Tracker</button>'+
      '<div class="card"><h2>'+esc(v.title||'(ไม่มีชื่อคลิป)')+'</h2><div class="small muted">'+esc(chOf(v).name)+' · '+esc((CAT[v.cat]||CAT.other).name)+' · <a href="'+esc(ytUrl(v))+'" target="_blank" rel="noopener">'+esc(ytUrl(v))+'</a></div>'+
-     '<div class="chips" role="tablist">'+T.map(([k,l])=>'<button class="chip" data-yt="vt" data-k="'+k+'" aria-pressed="'+(vt===k)+'">'+l+'</button>').join('')+'</div></div>'+body; }
+     '<div class="chips" role="tablist">'+T.map(([k,l])=>'<button class="chip" data-yt="vt" data-k="'+k+'" aria-pressed="'+(vt===k)+'">'+l+'</button>').join('')+'</div></div>'+body+(typeof Skill!=='undefined'&&v.status!=='todo'?Skill.videoCard(v.u):''); }
   function stamps(v){ const out=[]; const txt=[v.notes.stamps,v.rw.stamps].filter(Boolean).join('\n'); const re=/(\d{1,2}:\d{2}(?::\d{2})?)\s*([^,\n]*)/g; let m; while((m=re.exec(txt))) out.push([parseT(m[1]),m[1]+(m[2].trim()?' '+m[2].trim().slice(0,24):'')]); return out.slice(0,12); }
 
   /* ---------- quiz ---------- */
